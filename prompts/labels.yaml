@@ -209,53 +209,61 @@ mipd:
       name_en: "Anecdote"
       name_pl: "Anegdota"
       def_en: "The use of evidence in the form of personal experience or an isolated case, possibly rumor or hearsay, most often to discredit statistics"
-      def_pl: "Wykorzystywanie jako dowodu osobistego doświadczenia lub odosobnionego przypadku, ewentualnie plotki lub pogłoski, najczęściej w celu zdyskredytowania statystyk."
+      def_pl: "Wykorzystywanie jako dowodu osobistego doświadczenia lub odosobnionego przypadku, ewentualnie plotki lub pogłoski, najczęściej w celu zdyskredytowania statystyk"
       rubric_pl: "Zaznacz, gdy pojedyncza historia, własne doświadczenie, relacja znajomego lub zasłyszana pogłoska jest przedstawiana jako dowód ogólnego twierdzenia, zwłaszcza sprzecznego z danymi lub badaniami."  # TODO review
     - id: 4
       raw: "WHATABOUTISM"
       name_en: "Whataboutism"
-      name_pl: "Whataboutyzm"  # TODO review
-      def_pl: "Odpowiadanie na merytoryczny argument nie przez odniesienie się do sedna sprawy, lecz przez podniesienie nowej kwestii, niezwiązanej z tematem. Często określane jako podsuwanie fałszywego tropu w celu odwrócenia uwagi od tematu."  # TODO review
+      name_pl: "Whataboutyzm"
+      def_en: "Responding to a substantive argument not by addressing the heart of the matter, but by raising a new point that is unrelated to the topic at hand."
+      def_pl: "Odpowiadanie na merytoryczny argument nie przez odniesienie się do sedna sprawy, lecz przez podniesienie nowej kwestii, niezwiązanej z tematem."
       rubric_pl: "Zaznacz, gdy zamiast odpowiedzieć na zarzut lub problem autor przekierowuje uwagę na inną sprawę („a co z…?”, „a dlaczego nikt nie mówi o…?”), która nie odpowiada na pierwotny argument."  # TODO review
     - id: 5
       raw: "STRAWMAN"
       name_en: "Strawman"
-      name_pl: "Argument chochoła"  # TODO review
-      def_pl: "Przedstawianie czyjegoś argumentu w zniekształcony sposób, tak aby łatwiej było go obalić. Zwykle sprowadza się to do przypisania przeciwnikowi stanowiska, którego on nie podziela."  # TODO review
+      name_pl: "Argument chochoła"
+      def_en: "It involves distorting someone else's argument in a way that makes it easier to refute it. It is often done by attributing a stance to opponents, who do not share it."
+      def_pl: "Przedstawianie czyjegoś argumentu w zniekształcony sposób, tak aby łatwiej było go obalić. Zwykle sprowadza się to do przypisania przeciwnikowi stanowiska, którego on nie podziela." 
       rubric_pl: "Zaznacz, gdy autor przypisuje przeciwnikowi wypaczone, uproszczone lub przesadzone stanowisko, którego ten nie zajmuje (np. „skoro krytykujesz X, to jesteś przeciwnikiem Y”), a następnie z tym stanowiskiem polemizuje."  # TODO review
     - id: 6
       raw: "LEADING_QUESTIONS"
       name_en: "Leading Questions"
-      name_pl: "Pytania sugerujące"  # TODO review
-      def_pl: "Zasypywanie odbiorców kolejnymi sugestywnymi pytaniami lub fałszywymi argumentami czy badaniami. Prowadzenie odbiorcy do z góry przyjętej tezy. Wypowiedź złożona z mnóstwa słabo powiązanych informacji, półprawd i błędnych interpretacji, które mają przytłoczyć samą swoją liczbą."  # TODO review
+      name_pl: "Pytania sugerujące"
+      def_en: "Flooding the recipient with a series of consecutive suggestive questions or putting them together leads the recipient to a predetermined thesis"
+      def_pl: "Przytłaczanie odbiorcy szeregiem następujących po sobie pytań sugestywnych lub ich łączenie naprowadza go na z góry przyjętą tezę"
       rubric_pl: "Zaznacz, gdy autor zadaje serię pytań, które nie służą uzyskaniu odpowiedzi, lecz podsuwają odbiorcy określony wniosek (np. sugerują spisek lub ukryte intencje), pozwalając autorowi uniknąć wprost wyrażonego twierdzenia („ja tylko pytam”)."  # TODO review
     - id: 7
       raw: "EMOTIONAL_CONTENT"
       name_en: "Appeal to Emotion"
-      name_pl: "Odwołanie do emocji"  # TODO review
-      def_pl: "Używanie słów i zwrotów, które wywołują u odbiorcy silne emocje i określoną postawę wobec przedstawianej sprawy. Osoba stosująca tę technikę stara się trafić w uprzedzenia odbiorcy (odwołanie do strachu lub uprzedzeń) albo w jego wartości i tradycje (odwołanie do wartości). Może też używać krótkich, wyrazistych haseł, w tym stereotypów lub etykiet (slogany), oraz obraźliwego i nienawistnego języka (język nacechowany emocjonalnie). Może również wykorzystywać przynależność do grupy (wymachiwanie flagą) lub sugerować, że nadszedł czas na działanie (odwołanie do czasu), aby zmobilizować odbiorcę do konkretnych działań."  # TODO review
+      name_pl: "Odwołanie do emocji"
+      def_en: " The use of words and phrases that are to arouse in the recipient extreme emotion and attitude to the presented matter"
+      def_pl: "Używanie słów i zwrotów, które wywołują u odbiorcy silne emocje i określoną postawę wobec przedstawianej sprawy"
       rubric_pl: "Zaznacz, gdy artykuł zamiast rzeczowej argumentacji opiera się na wywoływaniu silnych emocji (strachu, gniewu, oburzenia, litości, dumy), np. przez dramatyczne słownictwo, wykrzykniki, wersaliki, obraźliwe określenia lub straszenie. Pojedyncze mocniejsze słowo w rzeczowym tekście nie wystarcza."  # TODO review
     - id: 8
       raw: "FALSE_CAUSE"
       name_en: "False Cause"
-      name_pl: "Fałszywa przyczyna"  # TODO review
-      def_pl: "Zakładanie związku przyczynowo-skutkowego wyłącznie na podstawie zaobserwowanej korelacji. Wśród stosowanych twierdzeń manipulacyjnych są te związane z czasem, np. zakładające, że dwa zdarzenia zachodzące jednocześnie muszą być ze sobą powiązane (cum hoc ergo propter hoc) albo że zdarzenie następujące po innym musi być jego skutkiem (post hoc ergo propter hoc)."  # TODO review
+      name_pl: "Fałszywa przyczyna"
+      def_en: "The individual employing this technique assumes a cause-and-effect relationship solely based on the observed correlation"
+      def_pl: "Zakładanie związku przyczynowo-skutkowego wyłącznie na podstawie zaobserwowanej korelacji." 
       rubric_pl: "Zaznacz, gdy autor twierdzi lub sugeruje, że jedno zdarzenie spowodowało drugie tylko dlatego, że wystąpiły razem lub jedno po drugim, albo wskazuje jedną wygodną przyczynę złożonego zjawiska, pomijając inne."  # TODO review
     - id: 9
       raw: "EXAGGERATION"
       name_en: "Exaggeration"
-      name_pl: "Przesada"  # TODO review
-      def_pl: "Upraszczanie i fałszywe przedstawianie zjawiska lub problemu. Autor manipulujący odbiorcami może na przykład przedstawiać wizję, w której jedna decyzja prowadzi do niechcianych negatywnych skutków (równia pochyła). Innym sposobem jest wyolbrzymianie drobnych lub nieistotnych aspektów sprawy albo postaw pojedynczych osób, aby zdyskredytować całą grupę lub sprawę (blowfish). Można też manipulacyjnie wyolbrzymiać znaczenie niewielkiej grupy osób o poglądach odmiennych od reszty ich społeczności (wyolbrzymiona mniejszość)."  # TODO review
+      name_pl: "Wyolbrzymienie"
+      def_en: "The author overstates a phenomenon, making it appear larger, better, or worse, or oversimplifies a phenomenon making it seem less significant or smaller than it truly is."
+      def_pl: "Autor wyolbrzymia zjawisko, sprawiając, że wydaje się ono większe, lepsze lub gorsze, albo też nadmiernie je upraszcza, przez co jawi się ono jako mniej istotne lub mniejsze, niż jest w rzeczywistości."
       rubric_pl: "Zaznacz, gdy autor wyolbrzymia skalę, znaczenie lub skutki zjawiska (np. „wszyscy”, „zagłada”), przedstawia równię pochyłą, uogólnia zachowanie pojedynczych osób na całą grupę albo przesadnie eksponuje małą grupę jako reprezentatywną; także gdy wyraźnie umniejsza znaczenie czegoś istotnego."  # TODO review
     - id: 10
       raw: "REFERENCE_ERROR"
       name_en: "Reference Error"
-      name_pl: "Błąd źródła"  # TODO review
-      def_pl: "Odwoływanie się do niewiarygodnych źródeł lub osób. Może polegać na przekazywaniu wiedzy od anonimowych osób, np. z mediów społecznościowych, albo na przytaczaniu propagandowych twierdzeń polityków lub mediów, przede wszystkim z państw autorytarnych. Może też polegać na używaniu nieprawdziwych cytatów krążących w internecie jako dowodu. Technika ta często przywołuje fałszywych ekspertów lub inne osoby, aby stworzyć pozór autorytetu (odwołanie do autorytetu)."  # TODO review
+      name_pl: "Błąd źródła"
+      def_en: "In this technique, the author refers to fake experts, propaganda statements made by politicians, anonymous entries published on social media, or false quotes from famous people to authenticate the presented thesis. It may present false choices and false analogies."
+      def_pl: "autor odwołuje się do fałszywych ekspertów, propagandowych wypowiedzi polityków, anonimowych wpisów w mediach społecznościowych lub nieprawdziwych cytatów przypisywanych znanym osobom, aby uwiarygodnić przedstawianą tezę. Może ona również wykorzystywać fałszywe dylematy oraz błędne analogie."
       rubric_pl: "Zaznacz, gdy teza opiera się na niewiarygodnym źródle: anonimowym wpisie, nieznanym „ekspercie”, propagandowym oświadczeniu, nieprawdziwym lub zmyślonym cytacie, albo gdy źródło nie potwierdza tego, co mu się przypisuje. Powołanie się na rzetelne, sprawdzalne źródło nie wystarcza."  # TODO review
     - id: 11
       raw: "MISLEADING_CLICKBAI"
       name_en: "Misleading Clickbait"
-      name_pl: "Mylący clickbait"  # TODO review
-      def_pl: "Nadanie tekstowi tytułu, który nie odzwierciedla informacji przedstawionych w artykule, a często nawet im przeczy."  # TODO review
+      name_pl: "Mylący clickbait"
+      def_en: "A technique involves giving a title to the text that misrepresents or contradicts the content discussed within the article. Title created with a purpose to attract attention."
+      def_pl: "Nadanie tekstowi tytułu, który nie odzwierciedla informacji przedstawionych w artykule lub nawet im przeczy. Tytuł stworzony w celu przyciągnięcia uwagi."  # TODO review
       rubric_pl: "Zaznacz, gdy tytuł artykułu jest sensacyjny lub sugeruje coś, czego treść nie potwierdza albo czemu przeczy. Porównaj tytuł (zwykle początek tekstu) z treścią; sam chwytliwy tytuł zgodny z treścią nie wystarcza."  # TODO review
