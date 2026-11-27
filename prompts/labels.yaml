@@ -171,20 +171,23 @@ mipd:
     - id: 1
       raw: "CHERRY_PICKING"
       name_en: "Cherry Picking"
-      name_pl: "Wybiórcze dobieranie danych"  # TODO review
-      def_pl: "Przedstawianie informacji z wykorzystaniem wyłącznie danych, które wspierają daną tezę, przy pomijaniu szerszego kontekstu. Może obejmować indukcję leniwą (odrzucanie niewygodnych dowodów, które podważają nasze przekonania) lub błąd strzelca z Teksasu (ignorowanie różnic i podkreślanie podobieństw, wybieranie z obszernego zbioru danych niewielkiego wycinka, który wspiera tezę)."  # TODO review
+      name_pl: "Wybiórcze dobieranie danych"
+      def_en: "Presenting information utilizing only data that supports a given hypothesis or argument, while ignoring the broader context"
+      def_pl: "Przedstawianie informacji z wykorzystaniem wyłącznie danych, które wspierają daną tezę, przy pomijaniu szerszego kontekstu"
       rubric_pl: "Zaznacz, gdy autor przytacza tylko te dane, liczby lub fakty, które pasują do jego tezy (np. pojedynczy rok, wybrany wycinek statystyki), pomijając dostępne dane przeczące tezie lub szerszy trend."  # TODO review
     - id: 2
       raw: "QUOTE_MINING"
       name_en: "Quote Mining"
-      name_pl: "Wyrywanie cytatów z kontekstu"  # TODO review
-      def_pl: "Wykorzystywanie krótkiego fragmentu dłuższej wypowiedzi lub tekstu innej osoby w sposób, który znacząco zniekształca jego rzeczywiste, pierwotne znaczenie."  # TODO review
+      name_pl: "Wyrywanie cytatów z kontekstu"
+      def_en: "Using a short fragment of someone's longer speech in a way that significantly distorts its original tone "
+      def_pl: "Wykorzystywanie krótkiego fragmentu dłuższej wypowiedzi lub tekstu innej osoby w sposób, który znacząco zniekształca jego rzeczywiste, pierwotne znaczenie."
       rubric_pl: "Zaznacz, gdy autor przytacza urywek czyjejś wypowiedzi tak, że nadaje mu sens inny niż w oryginalnym kontekście (np. pomija zastrzeżenia, dalszą część zdania lub ironię), aby poprzeć własną tezę."  # TODO review
     - id: 3
       raw: "ANECDOTE"
       name_en: "Anecdote"
-      name_pl: "Anegdota"  # TODO review
-      def_pl: "Wykorzystywanie jako dowodu osobistego doświadczenia lub odosobnionego przypadku, ewentualnie plotki lub pogłoski, najczęściej w celu zdyskredytowania statystyk."  # TODO review
+      name_pl: "Anegdota"
+      def_en: "The use of evidence in the form of personal experience or an isolated case, possibly rumor or hearsay, most often to discredit statistics"
+      def_pl: "Wykorzystywanie jako dowodu osobistego doświadczenia lub odosobnionego przypadku, ewentualnie plotki lub pogłoski, najczęściej w celu zdyskredytowania statystyk."
       rubric_pl: "Zaznacz, gdy pojedyncza historia, własne doświadczenie, relacja znajomego lub zasłyszana pogłoska jest przedstawiana jako dowód ogólnego twierdzenia, zwłaszcza sprzecznego z danymi lub badaniami."  # TODO review
     - id: 4
       raw: "WHATABOUTISM"
