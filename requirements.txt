@@ -1,0 +1,11 @@
+torch
+transformers>=4.50
+accelerate
+pandas
+numpy
+scikit-learn
+scipy
+pyyaml
+psutil
+matplotlib
+tqdm

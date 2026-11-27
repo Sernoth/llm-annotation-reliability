@@ -1,0 +1,91 @@
+# The 6 calibration prompts: 3 types x 2 label-name languages.
+#   A = technique names only, B = names + official definitions (def_pl), C = names + paraphrased rubric (rubric_pl)
+#   v1 = English label names (name_en), v2 = Polish label names (name_pl)
+# The template text of X_v1 and X_v2 is byte-identical (shared YAML anchor; run_inference.py also asserts it).
+# Placeholders {unit}, {labels_block}, {text} are filled with str.replace, so JSON braces need no escaping.
+# {labels_block} is built in code: "{id}. {name}" for A, "{id}. {name}: {def_pl | rubric_pl}" for B and C.
+# The whole prompt is sent as a single user message (no system message).
+# Template texts are DRAFTS -- TODO review.
+
+- id: A_v1
+  type: A
+  label_lang: en
+  label_field: none
+  template: &template_A |
+    Jesteś ekspertem w analizie technik perswazji i manipulacji w tekstach w języku polskim.
+    Przeczytaj poniższy tekst ({unit}) i dla każdej z wymienionych technik zdecyduj, czy występuje w tekście.
+
+    Techniki:
+    {labels_block}
+
+    Tekst:
+    """
+    {text}
+    """
+
+    Odpowiedz wyłącznie obiektem JSON, bez żadnego innego tekstu. Kluczem jest numer techniki,
+    a wartością lista [decyzja, pewność]: decyzja to 1 (technika występuje) lub 0 (nie występuje),
+    pewność to liczba całkowita od 0 do 100 oznaczająca, jak pewny jesteś tej decyzji.
+    Podaj odpowiedź dla wszystkich technik. Przykład: {"1": [0, 90], "2": [1, 65]}
+
+- id: A_v2
+  type: A
+  label_lang: pl
+  label_field: none
+  template: *template_A
+
+- id: B_v1
+  type: B
+  label_lang: en
+  label_field: def_pl
+  template: &template_B |
+    Jesteś ekspertem w analizie technik perswazji i manipulacji w tekstach w języku polskim.
+    Przeczytaj poniższy tekst ({unit}) i dla każdej z wymienionych technik zdecyduj, czy występuje w tekście.
+    Przy każdej technice podano jej definicję z oficjalnych wytycznych anotacji.
+
+    Techniki:
+    {labels_block}
+
+    Tekst:
+    """
+    {text}
+    """
+
+    Odpowiedz wyłącznie obiektem JSON, bez żadnego innego tekstu. Kluczem jest numer techniki,
+    a wartością lista [decyzja, pewność]: decyzja to 1 (technika występuje) lub 0 (nie występuje),
+    pewność to liczba całkowita od 0 do 100 oznaczająca, jak pewny jesteś tej decyzji.
+    Podaj odpowiedź dla wszystkich technik. Przykład: {"1": [0, 90], "2": [1, 65]}
+
+- id: B_v2
+  type: B
+  label_lang: pl
+  label_field: def_pl
+  template: *template_B
+
+- id: C_v1
+  type: C
+  label_lang: en
+  label_field: rubric_pl
+  template: &template_C |
+    Jesteś ekspertem w analizie technik perswazji i manipulacji w tekstach w języku polskim.
+    Przeczytaj poniższy tekst ({unit}) i dla każdej z wymienionych technik zdecyduj, czy występuje w tekście.
+    Przy każdej technice podano kryteria, kiedy należy ją zaznaczyć.
+
+    Techniki:
+    {labels_block}
+
+    Tekst:
+    """
+    {text}
+    """
+
+    Odpowiedz wyłącznie obiektem JSON, bez żadnego innego tekstu. Kluczem jest numer techniki,
+    a wartością lista [decyzja, pewność]: decyzja to 1 (technika występuje) lub 0 (nie występuje),
+    pewność to liczba całkowita od 0 do 100 oznaczająca, jak pewny jesteś tej decyzji.
+    Podaj odpowiedź dla wszystkich technik. Przykład: {"1": [0, 90], "2": [1, 65]}
+
+- id: C_v2
+  type: C
+  label_lang: pl
+  label_field: rubric_pl
+  template: *template_C

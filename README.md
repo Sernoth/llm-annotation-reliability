@@ -2,51 +2,68 @@
 
 **Is LLM self-consistency a usable signal for routing annotation work?**
 
-This repository contains the code and experimental pipeline for evaluating whether self-consistency and verbalised confidence from Large Language Models (LLMs) can reliably predict annotation correctness for Polish persuasion and manipulation techniques.
+We test whether the agreement of an LLM with itself across repeated runs predicts whether its label is correct, on two Polish multi-label tasks (SemEval-2023 Task 3 subtask 3, Polish; MIPD), and whether that signal can route annotation decisions: accept confident model decisions, send the rest to a human.
 
-## Repository Structure
+This README covers the **calibration (validation) phase**: 200 stratified items per dataset, 6 prompts, 3 models. Its last step selects the 3 prompts used in the held-out evaluation. The full design is in [docs/implementation_plan.md](docs/implementation_plan.md).
+
+## Folder structure
 
 ```text
-llm-annotation-reliability/
-├── data/
-│   ├── MIPD/                        # MIPD dataset splits (train, validation, test) # [Git-ignored] Raw MIPD dataset files (local only)
-│   ├── SemEval23/                   # Polish subset of SemEval-2023 Task 3 # [Git-ignored] Raw SemEval-2023 Task 3 Polish files (local only)
-│   └── results/
-│       └── poc_gemma3_results.csv   # Proof-of-Concept model outputs and confidence signals
-├── scripts/
-│   ├── eda.ipynb                    # Exploratory Data Analysis (raw dataset statistics and label distributions)
-│   ├── POC.ipynb                    # Proof-of-Concept inference pipeline (greedy + 5 stochastic reruns)
-|   └── POC_metric.ipynb             # Proof-of-Concept visualization of metrics
-├── .env                             # Local environment variables (API keys, excluded from Git)
-├── pyproject.toml                   # Project dependencies and configuration
-└── uv.lock                          # Locked environment dependencies (uv)
+README.md            this file
+LICENSE              GNU GPL v3.0
+requirements.txt     Python dependencies
+config.yaml          ALL experimental settings (seed, sample size, length limit, decoding, models, paths)
+prompts/
+  prompts.yaml       the 6 prompt templates (Polish)
+  labels.yaml        label ids, raw dataset keys, EN/PL names, PL definitions, PL rubric
+  selected.txt       the 3 prompts selected for the held-out evaluation (written by evaluate.py)
+prepare_data.py      load -> remove long texts -> stratified sample -> data/splits/
+llm.py               model loading, generation (samples + greedy), decision log-probs; mock backend
+parse_output.py      parse model output -> per-label decision/confidence
+run_inference.py     main loop, resumable, writes outputs/raw/
+metrics.py           pure metric functions
+evaluate.py          decision table, signals, metrics, prompt selection -> results/
+slurm/               scripts for the Eden cluster
+data/raw/            [git-ignored] datasets as obtained
+data/splits/         *_calibration.jsonl [git-ignored, contains text], *_calibration_ids.txt [committed]
+outputs/             [git-ignored, private] raw generations, run_info.json, error-analysis exports
+results/             [committed] aggregate CSVs and plots only
+docs/                implementation plan
 ```
 
-# **Datasets**:
-   * **MIPD** (`data/MIPD/`): Polish manipulation techniques dataset (CC BY-NC-ND 4.0).
-   * **SemEval-2023 Task 3** (`data/SemEval23/`): Polish persuasion techniques dataset (restricted research access; not redistributed in the public repository).
+## Data
 
-## Important Note on Data Distribution:
+Raw datasets are not distributed in this repository:
 
-Raw datasets are not distributed in this repository due to licensing constraints described in our Phase-1 Data Statement:
+- **SemEval-2023 Task 3 (Polish)** [RESTRICTED]: distributed by the task organisers under terms that prohibit redistribution. Place `train-labels-subtask-3.txt` and `train-labels-subtask-3.template` in `data/raw/SemEval23/`.
+- **MIPD** [CC BY-NC-ND 4.0]: from github.com/ArkadiusDS/MIPD. Place `train.csv`, `validation.csv`, `test.csv` in `data/raw/MIPD/`.
 
-* SemEval-2023 Task 3 (Polish subset) [RESTRICTED]: Distributed by the task organisers upon request under terms of use that strictly prohibit redistribution or sharing with third parties.
+## Setup
 
-* MIPD (Manipulation and Intention in Polish Disinformation) [CC BY-NC-ND 4.0]: Publicly available for non-commercial research directly from the authors' repository at github.com/ArkadiusDS/MIPD.
+TODO
 
-To run the notebooks locally, place the obtained dataset files into the following paths expected by the scripts:
+## Run locally (no GPU)
 
-data/MIPD/ — train.csv, validation.csv, test.csv
+TODO
 
-data/SemEval23/ — Polish subtask 3 training and development text/label files (train-labels-subtask-3.txt, dev-labels-subtask-3.txt, and corresponding .template files)
+## Run on Eden
 
-## Notebooks Overview
+TODO
 
-* **`scripts/eda.ipynb`**: Raw Exploratory Data Analysis of the MIPD and SemEval-2023 Task 3 datasets
-* **`scripts/POC.ipynb`**: End-to-end Proof-of-Concept generation pipeline using `google/gemma-3-12b-it`. For each sampled article, the script collects $1$ greedy reference output ($T=0.0$) and $5$ stochastic outputs ($T=0.7$, $\text{top-}p=0.95$) with fixed seeds to compute the majority decision, self-consistency, and verbalised confidence. The raw results are saved to `data/results/poc_gemma3_results.csv` for downstream metric evaluation.
+## Prompt selection rule
+
+TODO
+
+## Reproduce one result
+
+TODO
 
 ## Authors
 
-* Mikołaj Twardowski
-* Aleksandra Idczak
-* Kacper Wnęk
+- Mikołaj Twardowski
+- Aleksandra Idczak
+- Kacper Wnęk
+
+## License
+
+Code is licensed under the GNU General Public License v3.0 (see `LICENSE`).

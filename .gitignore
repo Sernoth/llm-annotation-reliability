@@ -3,5 +3,11 @@ __pycache__
 .venv
 .env
 # Raw datasets (excluded due to licensing restrictions and file size)
-data/MIPD/
-data/SemEval23/
+data/raw
+
+# Processed splits contain text (SemEval is restricted); only *_ids.txt is committed
+data/splits/*.jsonl
+# Private: raw model outputs, run info, error-analysis exports
+outputs/
+slurm_logs/
+hf_cache/
