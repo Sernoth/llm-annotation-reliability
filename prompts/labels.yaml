@@ -2,19 +2,19 @@
 #
 # id         numeric key the model answers with (order of the official taxonomy)
 # raw        label string exactly as in the dataset files
-# name_en    official English name (prompt variant v1)
-# name_pl    Polish name (prompt variant v2)                    -- DRAFT, TODO review
-# def_pl     Polish translation of the official definition (B)  -- DRAFT, TODO review
-# rubric_pl  paraphrased annotation rubric in Polish (C)        -- DRAFT, TODO review
+# name_en    official English name                 (v1 prompts)
+# def_en     official English definition           (v1 prompts of type B)
+# name_pl    Polish name, verified by the team     (v2 prompts)
+# def_pl     Polish translation of def_en, verified by the team (v2 prompts of type B)
 #
-# Sources of the English definitions that def_pl translates:
+# Sources of the English definitions:
 # - SemEval: Piskorski et al. (2023), "SemEval-2023 Task 3: Detecting the Category, the Framing,
 #   and the Persuasion Techniques in Online News in a Multi-lingual Setup", Figure 1.
 #   name_en follows the dataset keys ("Doubt", "Straw Man", "Name Calling or Labeling");
 #   the paper uses "Casting Doubt", "Strawman", "Name Calling or Labelling".
 # - MIPD: Modzelewski et al. (2024), "MIPD: Exploring Manipulation and Intention In a Novel Corpus
-#   of Polish Disinformation", EMNLP, Appendix (annotation guidelines, definition part only,
-#   without the examples). The paper's name for EMOTIONAL_CONTENT is "Appeal to Emotion".
+#   of Polish Disinformation", EMNLP, Section 3 (short technique descriptions).
+#   The paper's name for EMOTIONAL_CONTENT is "Appeal to Emotion".
 #   The column MISLEADING_CLICKBAI is truncated in the dataset files.
 
 semeval:
@@ -24,169 +24,146 @@ semeval:
     - id: 1
       raw: "Name_Calling-Labeling"
       name_en: "Name Calling or Labeling"
-      name_pl: "Przezywanie lub etykietowanie"  # TODO review
+      name_pl: "Przezywanie lub etykietowanie"
       def_en: "A form of argument in which loaded labels are directed at an individual, group, object or activity, typically in an insulting or demeaning way, but also using labels the target audience finds desirable."
-      def_pl: "Forma argumentu, w której do osoby, grupy, przedmiotu lub działania odnoszą się nacechowane etykiety, zwykle obraźliwe lub poniżające, ale także takie, które odbiorcy uznają za pożądane."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor określa kogoś lub coś etykietą (rzeczownikiem, przymiotnikiem, przezwiskiem), która ma wywołać negatywną lub pozytywną ocenę odbiorcy, zamiast opisywać fakty, np. „zdrajcy”, „reżim”, „bohater narodu”. Nie zaznaczaj, gdy określenie jest neutralnym opisem funkcji lub przynależności (np. „minister”, „poseł partii X”)."  # TODO review
+      def_pl: "Forma argumentu, w której do osoby, grupy, przedmiotu lub działania odnoszą się nacechowane etykiety, zwykle obraźliwe lub poniżające, ale także takie, które odbiorcy uznają za pożądane."
     - id: 2
       raw: "Guilt_by_Association"
       name_en: "Guilt by Association"
-      name_pl: "Wina przez skojarzenie"  # TODO review
+      name_pl: "Wina przez skojarzenie"
       def_en: "Attacking the opponent or an activity by associating it with another group, activity, or concept that has sharp negative connotations for the target audience."
-      def_pl: "Atakowanie przeciwnika lub działania przez skojarzenie go z inną grupą, działaniem lub pojęciem, które ma dla odbiorców wyraźnie negatywne konotacje."  # TODO review
-      rubric_pl: "Zaznacz, gdy ktoś lub coś jest dyskredytowane przez zestawienie z osobą, grupą lub ideą powszechnie ocenianą negatywnie (np. Hitler, nazizm, stalinizm, terroryści), bez wykazania, że zarzut dotyczy samej sprawy. Kluczowe jest przeniesienie negatywnego obrazu przez samo skojarzenie."  # TODO review
+      def_pl: "Atakowanie przeciwnika lub działania przez skojarzenie go z inną grupą, działaniem lub pojęciem, które ma dla odbiorców wyraźnie negatywne konotacje."
     - id: 3
       raw: "Doubt"
       name_en: "Doubt"
-      name_pl: "Sianie wątpliwości"  # TODO review
+      name_pl: "Sianie wątpliwości"
       def_en: "Questioning the character or the personal attributes of someone or something in order to question their general credibility or quality."
-      def_pl: "Kwestionowanie charakteru lub cech osobistych kogoś lub czegoś w celu podważenia jego ogólnej wiarygodności lub jakości."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor podważa wiarygodność, kompetencje, intencje lub uczciwość osoby, instytucji albo informacji, często przez sugestie, insynuacje lub pytania retoryczne (np. „czy można wierzyć komuś, kto…”), a nie przez rzeczowe kontrargumenty. W odróżnieniu od podważania reputacji chodzi tu o wzbudzenie wątpliwości, a nie o mocne, wprost wyrażone negatywne twierdzenia."  # TODO review
+      def_pl: "Kwestionowanie charakteru lub cech osobistych kogoś lub czegoś w celu podważenia jego ogólnej wiarygodności lub jakości."
     - id: 4
       raw: "Appeal_to_Hypocrisy"
       name_en: "Appeal to Hypocrisy"
-      name_pl: "Zarzut hipokryzji"  # TODO review
+      name_pl: "Zarzut hipokryzji"
       def_en: "The target of the technique is attacked based on their reputation by charging them with hypocrisy/inconsistency."
-      def_pl: "Cel techniki jest atakowany przez podważenie jego reputacji zarzutem hipokryzji lub niekonsekwencji."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor wytyka komuś, że sam robi lub robił to, co krytykuje, albo że jego słowa są sprzeczne z jego czynami lub wcześniejszymi wypowiedziami, i używa tego do zdyskredytowania tej osoby. Nie zaznaczaj, gdy niekonsekwencja jest jedynie neutralnie odnotowana."  # TODO review
+      def_pl: "Cel techniki jest atakowany przez podważenie jego reputacji zarzutem hipokryzji lub niekonsekwencji."
     - id: 5
       raw: "Questioning_the_Reputation"
       name_en: "Questioning the Reputation"
-      name_pl: "Podważanie reputacji"  # TODO review
+      name_pl: "Podważanie reputacji"
       def_en: "The target is attacked by making strong negative claims about it, focusing specially on undermining its character and moral stature rather than relying on an argument about the topic."
-      def_pl: "Cel jest atakowany za pomocą mocnych negatywnych twierdzeń na jego temat, skupionych zwłaszcza na podważeniu jego charakteru i pozycji moralnej, a nie na argumentach dotyczących meritum sprawy."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor wprost przypisuje osobie, grupie lub instytucji negatywne cechy moralne albo szkodliwe postępowanie (np. kłamstwo, korupcję, złą wolę), aby zniszczyć jej dobre imię, zamiast odnieść się do tematu. W odróżnieniu od przezywania chodzi tu o twierdzenia o charakterze lub postępowaniu, a nie o same etykiety."  # TODO review
+      def_pl: "Cel jest atakowany za pomocą mocnych negatywnych twierdzeń na jego temat, skupionych zwłaszcza na podważeniu jego charakteru i pozycji moralnej, a nie na argumentach dotyczących meritum sprawy."
     # --- Justification ---
     - id: 6
       raw: "Flag_Waving"
       name_en: "Flag Waving"
-      name_pl: "Wymachiwanie flagą"  # TODO review
+      name_pl: "Wymachiwanie flagą"
       def_en: "Justifying an idea by exhaling the pride of a group or highlighting the benefits for that specific group."
-      def_pl: "Uzasadnianie idei przez odwołanie do dumy grupy lub podkreślanie korzyści dla tej konkretnej grupy."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor uzasadnia stanowisko, odwołując się do tożsamości, dumy lub interesu grupy (narodu, religii, płci, partii, pokolenia), np. „jako Polacy musimy…”, „dla dobra naszego narodu”. Nie zaznaczaj zwykłej wzmianki o narodowości, która niczego nie uzasadnia."  # TODO review
+      def_pl: "Uzasadnianie idei przez odwołanie do dumy grupy lub podkreślanie korzyści dla tej konkretnej grupy."
     - id: 7
       raw: "Appeal_to_Authority"
       name_en: "Appeal to Authority"
-      name_pl: "Odwołanie do autorytetu"  # TODO review
+      name_pl: "Odwołanie do autorytetu"
       def_en: "A weight is given to an argument, an idea or information by simply stating that a particular entity considered as an authority is the source of the information."
-      def_pl: "Argumentowi, idei lub informacji nadaje się wagę wyłącznie przez stwierdzenie, że jej źródłem jest podmiot uznawany za autorytet."  # TODO review
-      rubric_pl: "Zaznacz, gdy słuszność tezy ma wynikać przede wszystkim z tego, kto ją głosi (ekspert, naukowiec, instytucja, znana osoba, także sam autor jako autorytet), a nie z przedstawionych dowodów. Samo podanie źródła cytatu w relacji dziennikarskiej, które nie służy uzasadnieniu tezy, nie wystarcza."  # TODO review
+      def_pl: "Argumentowi, idei lub informacji nadaje się wagę wyłącznie przez stwierdzenie, że jej źródłem jest podmiot uznawany za autorytet."
     - id: 8
       raw: "Appeal_to_Popularity"
       name_en: "Appeal to Popularity"
-      name_pl: "Odwołanie do popularności"  # TODO review
+      name_pl: "Odwołanie do popularności"
       def_en: "A weight is given to an argument or idea by justifying it on the basis that allegedly 'everybody' (or the large majority) agrees with it or 'nobody' disagrees with it."
-      def_pl: "Argumentowi lub idei nadaje się wagę, uzasadniając ją tym, że rzekomo „wszyscy” (lub zdecydowana większość) się z nią zgadzają albo „nikt” się z nią nie spiera."  # TODO review
-      rubric_pl: "Zaznacz, gdy teza ma być słuszna dlatego, że popiera ją większość, „wszyscy”, „miliony ludzi” albo „każdy rozsądny człowiek”, lub gdy sugeruje się, że nikt jej nie kwestionuje. Wynik sondażu podany jako informacja, bez wniosku o słuszności, nie wystarcza."  # TODO review
+      def_pl: "Argumentowi lub idei nadaje się wagę, uzasadniając ją tym, że rzekomo „wszyscy” (lub zdecydowana większość) się z nią zgadzają albo „nikt” się z nią nie spiera."
     - id: 9
       raw: "Appeal_to_Values"
       name_en: "Appeal to Values"
-      name_pl: "Odwołanie do wartości"  # TODO review
+      name_pl: "Odwołanie do wartości"
       def_en: "A weight is given to an idea by linking it to values seen by the target audience as positive."
-      def_pl: "Idei nadaje się wagę przez powiązanie jej z wartościami postrzeganymi przez odbiorców jako pozytywne."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor uzasadnia stanowisko odwołaniem do wartości takich jak wolność, demokracja, sprawiedliwość, tradycja, religia, rodzina, pokój czy uczciwość, zakładając, że odbiorca je podziela. W odróżnieniu od wymachiwania flagą odwołanie dotyczy wartości, a nie dumy lub interesu konkretnej grupy."  # TODO review
+      def_pl: "Idei nadaje się wagę przez powiązanie jej z wartościami postrzeganymi przez odbiorców jako pozytywne."
     - id: 10
       raw: "Appeal_to_Fear-Prejudice"
       name_en: "Appeal to Fear, Prejudice"
-      name_pl: "Odwołanie do strachu lub uprzedzeń"  # TODO review
+      name_pl: "Odwołanie do strachu lub uprzedzeń"
       def_en: "Promotes or rejects an idea through the repulsion or fear of the audience towards this idea."
-      def_pl: "Promowanie lub odrzucanie idei przez wzbudzanie u odbiorców odrazy lub strachu wobec tej idei."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor straszy odbiorcę groźnymi skutkami (wojną, biedą, chorobą, utratą bezpieczeństwa) albo wykorzystuje uprzedzenia wobec jakiejś grupy, aby skłonić go do przyjęcia lub odrzucenia stanowiska. Samo rzeczowe informowanie o zagrożeniu nie wystarcza; musi ono służyć wywarciu presji."  # TODO review
+      def_pl: "Promowanie lub odrzucanie idei przez wzbudzanie u odbiorców odrazy lub strachu wobec tej idei."
     # --- Distraction ---
     - id: 11
       raw: "Straw_Man"
       name_en: "Straw Man"
-      name_pl: "Argument chochoła"  # TODO review
+      name_pl: "Argument chochoła"
       def_en: "Consists in making an impression of refuting an argument of the opponent's proposition, whereas the real subject of the argument was not addressed or refuted, but instead was replaced with a false one."
-      def_pl: "Stwarzanie wrażenia, że obala się argument lub stanowisko przeciwnika, podczas gdy właściwy przedmiot sporu nie zostaje podjęty ani obalony, lecz zostaje zastąpiony fałszywym."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor przypisuje przeciwnikowi wypaczone, uproszczone lub przesadzone stanowisko, którego ten nie zajmował, a następnie z tym stanowiskiem polemizuje (np. „chcą, żebyśmy…”, „według nich…”)."  # TODO review
+      def_pl: "Stwarzanie wrażenia, że obala się argument lub stanowisko przeciwnika, podczas gdy właściwy przedmiot sporu nie zostaje podjęty ani obalony, lecz zostaje zastąpiony fałszywym."
     - id: 12
       raw: "Red_Herring"
       name_en: "Red Herring"
-      name_pl: "Fałszywy trop"  # TODO review  mikolajed
+      name_pl: "Fałszywy trop"
       def_en: "Consists in diverting the attention of the audience from the main topic being discussed, by introducing another topic, which is irrelevant."
-      def_pl: "Odwracanie uwagi odbiorców od głównego tematu dyskusji przez wprowadzenie innego, nieistotnego tematu."  # TODO review
-      rubric_pl: "Zaznacz, gdy zamiast odnieść się do omawianej sprawy autor przechodzi do innego wątku, niezwiązanego z meritum, tak aby uwaga skupiła się na nim. W odróżnieniu od whataboutyzmu nowy wątek nie polega na zarzucaniu przeciwnikowi podobnych win."  # TODO review
+      def_pl: "Odwracanie uwagi odbiorców od głównego tematu dyskusji przez wprowadzenie innego, nieistotnego tematu."
     - id: 13
       raw: "Whataboutism"
       name_en: "Whataboutism"
-      name_pl: "Whataboutyzm"  # TODO review
+      name_pl: "Whataboutyzm"
       def_en: "A technique that attempts to discredit an opponent's position by charging them with hypocrisy without directly disproving their argument."
-      def_pl: "Próba zdyskredytowania stanowiska przeciwnika przez zarzucenie mu hipokryzji, bez bezpośredniego obalenia jego argumentu."  # TODO review
-      rubric_pl: "Zaznacz, gdy na krytykę odpowiada się wskazaniem, że krytykujący (lub jego strona) robi lub robił coś podobnego albo gorszego („a wy…?”, „a co z…?”), zamiast odnieść się do samego zarzutu."  # TODO review
+      def_pl: "Próba zdyskredytowania stanowiska przeciwnika przez zarzucenie mu hipokryzji, bez bezpośredniego obalenia jego argumentu."
     # --- Simplification ---
     - id: 14
       raw: "Causal_Oversimplification"
       name_en: "Causal Oversimplification"
-      name_pl: "Uproszczenie przyczynowe"  # TODO review
+      name_pl: "Uproszczenie przyczynowe"
       def_en: "Assuming a single cause or reason when there are actually multiple causes for an issue."
-      def_pl: "Przyjmowanie jednej przyczyny lub powodu, gdy w rzeczywistości dana sprawa ma wiele przyczyn."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor przedstawia złożone zjawisko (np. kryzys, wojnę, inflację) jako skutek jednego czynnika lub sprawcy, pomijając inne oczywiste przyczyny, albo uznaje, że skoro coś nastąpiło po czymś, to musiało być tego skutkiem."  # TODO review
+      def_pl: "Przyjmowanie jednej przyczyny lub powodu, gdy w rzeczywistości dana sprawa ma wiele przyczyn."
     - id: 15
       raw: "False_Dilemma-No_Choice"
       name_en: "False Dilemma or No Choice"
-      name_pl: "Fałszywy dylemat lub brak wyboru"  # TODO review
+      name_pl: "Fałszywy dylemat lub brak wyboru"
       def_en: "A logical fallacy that presents only two options or sides when there are many options or sides. In extreme, the author tells the audience exactly what actions to take, eliminating any other possible choices."
-      def_pl: "Błąd logiczny polegający na przedstawieniu tylko dwóch opcji lub stron, gdy w rzeczywistości jest ich wiele. W skrajnej postaci autor mówi odbiorcom dokładnie, jakie działanie mają podjąć, eliminując wszystkie inne możliwe wybory."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor sugeruje, że istnieją tylko dwie możliwości („albo… albo…”, „kto nie jest z nami, jest przeciwko nam”) lub tylko jedno możliwe wyjście, choć w rzeczywistości istnieją inne."  # TODO review
+      def_pl: "Błąd logiczny polegający na przedstawieniu tylko dwóch opcji lub stron, gdy w rzeczywistości jest ich wiele. W skrajnej postaci autor mówi odbiorcom dokładnie, jakie działanie mają podjąć, eliminując wszystkie inne możliwe wybory."
     - id: 16
       raw: "Consequential_Oversimplification"
       name_en: "Consequential Oversimplification"
-      name_pl: "Uproszczeniem przyczynowym”"  # TODO review
+      name_pl: "Uproszczenie konsekwencji"
       def_en: "Is an assertion one is making of some 'first' event/action leading to a domino-like chain of events that have some significant negative (positive) effects and consequences that appear to be ludicrous or unwarranted or with each step in the chain more and more improbable."
-      def_pl: "Twierdzenie, że pewne „pierwsze” zdarzenie lub działanie zapoczątkuje lawinowy łańcuch zdarzeń o istotnych negatywnych (lub pozytywnych) skutkach i konsekwencjach, które wydają się absurdalne lub nieuzasadnione albo z każdym krokiem coraz mniej prawdopodobne."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor twierdzi, że jedna decyzja nieuchronnie doprowadzi do serii coraz poważniejszych konsekwencji (równia pochyła), bez uzasadnienia kolejnych kroków, np. „jeśli zgodzimy się na X, wkrótce będzie Y, a potem Z”."  # TODO review
+      def_pl: "Twierdzenie, że pewne „pierwsze” zdarzenie lub działanie zapoczątkuje lawinowy łańcuch zdarzeń o istotnych negatywnych (lub pozytywnych) skutkach i konsekwencjach, które wydają się absurdalne lub nieuzasadnione albo z każdym krokiem coraz mniej prawdopodobne."
     # --- Call ---
     - id: 17
       raw: "Slogans"
       name_en: "Slogans"
-      name_pl: "Slogany"  # TODO review
+      name_pl: "Slogany"
       def_en: "A brief and striking phrase, often acting like an emotional appeal, that may include labeling and stereotyping."
-      def_pl: "Krótka i wyrazista fraza, często działająca jak odwołanie do emocji, która może zawierać etykietowanie i stereotypy."  # TODO review
-      rubric_pl: "Zaznacz, gdy w tekście pojawia się krótkie, chwytliwe hasło o charakterze wezwania lub manifestu (np. „Ani kroku w tył!”), często w formie okrzyku, nagłówka lub hasztagu."  # TODO review
+      def_pl: "Krótka i wyrazista fraza, często działająca jak odwołanie do emocji, która może zawierać etykietowanie i stereotypy."
     - id: 18
       raw: "Conversation_Killer"
       name_en: "Conversation Killer"
-      name_pl: "Ucinanie dyskusji"  # TODO review
+      name_pl: "Ucinanie dyskusji"
       def_en: "Words or phrases that discourage critical thought and meaningful discussion about a given topic."
-      def_pl: "Słowa lub zwroty, które zniechęcają do krytycznego myślenia i rzeczowej dyskusji na dany temat."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor używa formuły zamykającej temat i zniechęcającej do namysłu lub polemiki (np. „i tyle w temacie”, „to nie podlega dyskusji”, „tak po prostu jest”, „nie ma o czym mówić”)."  # TODO review
+      def_pl: "Słowa lub zwroty, które zniechęcają do krytycznego myślenia i rzeczowej dyskusji na dany temat."
     - id: 19
       raw: "Appeal_to_Time"
       name_en: "Appeal to Time"
-      name_pl: "Odwołanie do czasu"  # TODO review
+      name_pl: "Odwołanie do czasu"
       def_en: "The argument is centred around the idea that time has come for a particular action."
-      def_pl: "Argument opiera się na przekonaniu, że nadszedł czas na określone działanie."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor wzywa do działania, podkreślając, że właśnie teraz jest na nie moment lub że czas się kończy („teraz albo nigdy”, „nie możemy dłużej czekać”, „nadszedł czas, by…”)."  # TODO review
+      def_pl: "Argument opiera się na przekonaniu, że nadszedł czas na określone działanie."
     # --- Manipulative wording ---
     - id: 20
       raw: "Loaded_Language"
       name_en: "Loaded Language"
-      name_pl: "Język nacechowany emocjonalnie"  # TODO review
+      name_pl: "Język nacechowany emocjonalnie"
       def_en: "Use of specific words and phrases with strong emotional implications (either positive or negative) to influence and convince the audience that an argument is valid."
-      def_pl: "Używanie konkretnych słów i zwrotów o silnym ładunku emocjonalnym (pozytywnym lub negatywnym), aby wpłynąć na odbiorców i przekonać ich, że argument jest słuszny."  # TODO review
-      rubric_pl: "Zaznacz, gdy tekst zawiera słowa lub wyrażenia o wyraźnym zabarwieniu emocjonalnym, które zastępują neutralny opis (np. „rzeź”, „skandaliczny”, „haniebny”, „bohaterski”) i mają wpłynąć na ocenę odbiorcy. Nie zaznaczaj, gdy mocne słowo jest dosłownym, rzeczowym opisem faktu."  # TODO review
+      def_pl: "Używanie konkretnych słów i zwrotów o silnym ładunku emocjonalnym (pozytywnym lub negatywnym), aby wpłynąć na odbiorców i przekonać ich, że argument jest słuszny."
     - id: 21
       raw: "Obfuscation-Vagueness-Confusion"
       name_en: "Obfuscation, Intentional Vagueness, Confusion"
-      name_pl: "Zaciemnianie, celowa niejasność, wprowadzanie zamętu"  # TODO review
+      name_pl: "Zaciemnianie, celowa niejasność, wprowadzanie zamętu"
       def_en: "Use of words that are deliberately not clear, vague, or ambiguous so that the audience may have its own interpretations."
-      def_pl: "Używanie słów celowo niejasnych, mglistych lub wieloznacznych, tak aby odbiorcy mogli dokonać własnej interpretacji."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor celowo formułuje wypowiedź niejasno lub wieloznacznie (np. ogólnikami typu „pewne środowiska”, „wiadomo kto”), tak że odbiorca sam dopowiada sens, a autor unika jednoznacznego twierdzenia."  # TODO review
+      def_pl: "Używanie słów celowo niejasnych, mglistych lub wieloznacznych, tak aby odbiorcy mogli dokonać własnej interpretacji."
     - id: 22
       raw: "Exaggeration-Minimisation"
       name_en: "Exaggeration or Minimisation"
-      name_pl: "Wyolbrzymianie lub pomniejszanie"  # TODO review
+      name_pl: "Wyolbrzymianie lub pomniejszanie"
       def_en: "Consists of either representing something in an excessive manner or making something seem less important or smaller than it really is."
-      def_pl: "Przedstawianie czegoś w sposób przesadny albo sprawianie, że coś wydaje się mniej ważne lub mniejsze, niż jest w rzeczywistości."  # TODO review
-      rubric_pl: "Zaznacz, gdy autor wyraźnie przesadza (np. „największy w historii”, „wszyscy”, „katastrofa”) lub bagatelizuje sprawę („to tylko drobny incydent”, „nic się nie stało”), zniekształcając jej rzeczywistą skalę."  # TODO review
+      def_pl: "Przedstawianie czegoś w sposób przesadny albo sprawianie, że coś wydaje się mniej ważne lub mniejsze, niż jest w rzeczywistości."
     - id: 23
       raw: "Repetition"
       name_en: "Repetition"
-      name_pl: "Powtarzanie"  # TODO review
+      name_pl: "Powtarzanie"
       def_en: "The speaker uses the same phrase repeatedly with the hope that the repetition will lead to persuade the audience."
-      def_pl: "Mówca wielokrotnie używa tej samej frazy w nadziei, że powtarzanie przekona odbiorców."  # TODO review
-      rubric_pl: "Zaznacz, gdy to samo słowo, hasło lub twierdzenie pojawia się w tekście kilkakrotnie w celu wzmocnienia przekazu, a nie z konieczności stylistycznej lub informacyjnej."  # TODO review
+      def_pl: "Mówca wielokrotnie używa tej samej frazy w nadziei, że powtarzanie przekona odbiorców."
 mipd:
   unit_pl: "artykuł internetowy"
   labels:
@@ -196,74 +173,63 @@ mipd:
       name_pl: "Wybiórcze dobieranie danych"
       def_en: "Presenting information utilizing only data that supports a given hypothesis or argument, while ignoring the broader context"
       def_pl: "Przedstawianie informacji z wykorzystaniem wyłącznie danych, które wspierają daną tezę, przy pomijaniu szerszego kontekstu"
-      rubric_pl: "Zaznacz, gdy autor przytacza tylko te dane, liczby lub fakty, które pasują do jego tezy (np. pojedynczy rok, wybrany wycinek statystyki), pomijając dostępne dane przeczące tezie lub szerszy trend."  # TODO review
     - id: 2
       raw: "QUOTE_MINING"
       name_en: "Quote Mining"
       name_pl: "Wyrywanie cytatów z kontekstu"
-      def_en: "Using a short fragment of someone's longer speech in a way that significantly distorts its original tone "
+      def_en: "Using a short fragment of someone's longer speech in a way that significantly distorts its original tone"
       def_pl: "Wykorzystywanie krótkiego fragmentu dłuższej wypowiedzi lub tekstu innej osoby w sposób, który znacząco zniekształca jego rzeczywiste, pierwotne znaczenie."
-      rubric_pl: "Zaznacz, gdy autor przytacza urywek czyjejś wypowiedzi tak, że nadaje mu sens inny niż w oryginalnym kontekście (np. pomija zastrzeżenia, dalszą część zdania lub ironię), aby poprzeć własną tezę."  # TODO review
     - id: 3
       raw: "ANECDOTE"
       name_en: "Anecdote"
       name_pl: "Anegdota"
       def_en: "The use of evidence in the form of personal experience or an isolated case, possibly rumor or hearsay, most often to discredit statistics"
       def_pl: "Wykorzystywanie jako dowodu osobistego doświadczenia lub odosobnionego przypadku, ewentualnie plotki lub pogłoski, najczęściej w celu zdyskredytowania statystyk"
-      rubric_pl: "Zaznacz, gdy pojedyncza historia, własne doświadczenie, relacja znajomego lub zasłyszana pogłoska jest przedstawiana jako dowód ogólnego twierdzenia, zwłaszcza sprzecznego z danymi lub badaniami."  # TODO review
     - id: 4
       raw: "WHATABOUTISM"
       name_en: "Whataboutism"
       name_pl: "Whataboutyzm"
       def_en: "Responding to a substantive argument not by addressing the heart of the matter, but by raising a new point that is unrelated to the topic at hand."
       def_pl: "Odpowiadanie na merytoryczny argument nie przez odniesienie się do sedna sprawy, lecz przez podniesienie nowej kwestii, niezwiązanej z tematem."
-      rubric_pl: "Zaznacz, gdy zamiast odpowiedzieć na zarzut lub problem autor przekierowuje uwagę na inną sprawę („a co z…?”, „a dlaczego nikt nie mówi o…?”), która nie odpowiada na pierwotny argument."  # TODO review
     - id: 5
       raw: "STRAWMAN"
       name_en: "Strawman"
       name_pl: "Argument chochoła"
       def_en: "It involves distorting someone else's argument in a way that makes it easier to refute it. It is often done by attributing a stance to opponents, who do not share it."
-      def_pl: "Przedstawianie czyjegoś argumentu w zniekształcony sposób, tak aby łatwiej było go obalić. Zwykle sprowadza się to do przypisania przeciwnikowi stanowiska, którego on nie podziela." 
-      rubric_pl: "Zaznacz, gdy autor przypisuje przeciwnikowi wypaczone, uproszczone lub przesadzone stanowisko, którego ten nie zajmuje (np. „skoro krytykujesz X, to jesteś przeciwnikiem Y”), a następnie z tym stanowiskiem polemizuje."  # TODO review
+      def_pl: "Przedstawianie czyjegoś argumentu w zniekształcony sposób, tak aby łatwiej było go obalić. Zwykle sprowadza się to do przypisania przeciwnikowi stanowiska, którego on nie podziela."
     - id: 6
       raw: "LEADING_QUESTIONS"
       name_en: "Leading Questions"
       name_pl: "Pytania sugerujące"
       def_en: "Flooding the recipient with a series of consecutive suggestive questions or putting them together leads the recipient to a predetermined thesis"
       def_pl: "Przytłaczanie odbiorcy szeregiem następujących po sobie pytań sugestywnych lub ich łączenie naprowadza go na z góry przyjętą tezę"
-      rubric_pl: "Zaznacz, gdy autor zadaje serię pytań, które nie służą uzyskaniu odpowiedzi, lecz podsuwają odbiorcy określony wniosek (np. sugerują spisek lub ukryte intencje), pozwalając autorowi uniknąć wprost wyrażonego twierdzenia („ja tylko pytam”)."  # TODO review
     - id: 7
       raw: "EMOTIONAL_CONTENT"
       name_en: "Appeal to Emotion"
       name_pl: "Odwołanie do emocji"
-      def_en: " The use of words and phrases that are to arouse in the recipient extreme emotion and attitude to the presented matter"
+      def_en: "The use of words and phrases that are to arouse in the recipient extreme emotion and attitude to the presented matter"
       def_pl: "Używanie słów i zwrotów, które wywołują u odbiorcy silne emocje i określoną postawę wobec przedstawianej sprawy"
-      rubric_pl: "Zaznacz, gdy artykuł zamiast rzeczowej argumentacji opiera się na wywoływaniu silnych emocji (strachu, gniewu, oburzenia, litości, dumy), np. przez dramatyczne słownictwo, wykrzykniki, wersaliki, obraźliwe określenia lub straszenie. Pojedyncze mocniejsze słowo w rzeczowym tekście nie wystarcza."  # TODO review
     - id: 8
       raw: "FALSE_CAUSE"
       name_en: "False Cause"
       name_pl: "Fałszywa przyczyna"
       def_en: "The individual employing this technique assumes a cause-and-effect relationship solely based on the observed correlation"
-      def_pl: "Zakładanie związku przyczynowo-skutkowego wyłącznie na podstawie zaobserwowanej korelacji." 
-      rubric_pl: "Zaznacz, gdy autor twierdzi lub sugeruje, że jedno zdarzenie spowodowało drugie tylko dlatego, że wystąpiły razem lub jedno po drugim, albo wskazuje jedną wygodną przyczynę złożonego zjawiska, pomijając inne."  # TODO review
+      def_pl: "Zakładanie związku przyczynowo-skutkowego wyłącznie na podstawie zaobserwowanej korelacji."
     - id: 9
       raw: "EXAGGERATION"
       name_en: "Exaggeration"
       name_pl: "Wyolbrzymienie"
       def_en: "The author overstates a phenomenon, making it appear larger, better, or worse, or oversimplifies a phenomenon making it seem less significant or smaller than it truly is."
       def_pl: "Autor wyolbrzymia zjawisko, sprawiając, że wydaje się ono większe, lepsze lub gorsze, albo też nadmiernie je upraszcza, przez co jawi się ono jako mniej istotne lub mniejsze, niż jest w rzeczywistości."
-      rubric_pl: "Zaznacz, gdy autor wyolbrzymia skalę, znaczenie lub skutki zjawiska (np. „wszyscy”, „zagłada”), przedstawia równię pochyłą, uogólnia zachowanie pojedynczych osób na całą grupę albo przesadnie eksponuje małą grupę jako reprezentatywną; także gdy wyraźnie umniejsza znaczenie czegoś istotnego."  # TODO review
     - id: 10
       raw: "REFERENCE_ERROR"
       name_en: "Reference Error"
       name_pl: "Błąd źródła"
       def_en: "In this technique, the author refers to fake experts, propaganda statements made by politicians, anonymous entries published on social media, or false quotes from famous people to authenticate the presented thesis. It may present false choices and false analogies."
       def_pl: "autor odwołuje się do fałszywych ekspertów, propagandowych wypowiedzi polityków, anonimowych wpisów w mediach społecznościowych lub nieprawdziwych cytatów przypisywanych znanym osobom, aby uwiarygodnić przedstawianą tezę. Może ona również wykorzystywać fałszywe dylematy oraz błędne analogie."
-      rubric_pl: "Zaznacz, gdy teza opiera się na niewiarygodnym źródle: anonimowym wpisie, nieznanym „ekspercie”, propagandowym oświadczeniu, nieprawdziwym lub zmyślonym cytacie, albo gdy źródło nie potwierdza tego, co mu się przypisuje. Powołanie się na rzetelne, sprawdzalne źródło nie wystarcza."  # TODO review
     - id: 11
       raw: "MISLEADING_CLICKBAI"
       name_en: "Misleading Clickbait"
       name_pl: "Mylący clickbait"
       def_en: "A technique involves giving a title to the text that misrepresents or contradicts the content discussed within the article. Title created with a purpose to attract attention."
-      def_pl: "Nadanie tekstowi tytułu, który nie odzwierciedla informacji przedstawionych w artykule lub nawet im przeczy. Tytuł stworzony w celu przyciągnięcia uwagi."  # TODO review
-      rubric_pl: "Zaznacz, gdy tytuł artykułu jest sensacyjny lub sugeruje coś, czego treść nie potwierdza albo czemu przeczy. Porównaj tytuł (zwykle początek tekstu) z treścią; sam chwytliwy tytuł zgodny z treścią nie wystarcza."  # TODO review
+      def_pl: "Nadanie tekstowi tytułu, który nie odzwierciedla informacji przedstawionych w artykule lub nawet im przeczy. Tytuł stworzony w celu przyciągnięcia uwagi."

@@ -1,11 +1,13 @@
+# Versions pinned after the first working local run (Python 3.12).
+# torch is not pinned here: on Eden, slurm/setup_env.sh installs the build that matches the GPU (CUDA >= 12.8);
+# the local run used torch 2.15.0 (CPU).
 torch
-transformers>=4.50
-accelerate
-pandas
-numpy
-scikit-learn
-scipy
-pyyaml
-psutil
-matplotlib
-tqdm
+transformers==5.24.1
+accelerate==1.16.0
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+pyyaml==6.0.4
+matplotlib==3.11.2
+tqdm==4.70.1

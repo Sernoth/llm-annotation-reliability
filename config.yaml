@@ -1,11 +1,11 @@
 # All experimental settings for the calibration (validation) phase.
 seed: 2026
 calib_size: 200
-max_text_tokens: 4000         # PLACEHOLDER: set after the length check in prepare_data.py; items longer than this (max over the 3 tokenizers) are removed
+max_text_tokens: 6000         # items longer than this (max over the 3 tokenizers) are removed, never truncated
 n_samples: 5
 temperature: 0.7
 top_p: 0.95
-max_new_tokens_per_label: 10  # max_new_tokens = 40 + n_labels * this value
+max_new_tokens_per_label: 16  # max_new_tokens = 40 + n_labels * this value (pretty-printed JSON needs ~12 tokens/label)
 
 models:                       # short name -> HF id
   bielik: speakleash/Bielik-11B-v3.0-Instruct
@@ -14,8 +14,6 @@ models:                       # short name -> HF id
   tiny: Qwen/Qwen2.5-0.5B-Instruct   # local smoke tests only
   mock: mock                         # no model, random valid outputs, tests the pipeline
 
-length_filter_models: [bielik, pllum, gemma]   # tokenizers used for the length filter
-
 data:
   semeval_dir: data/raw/SemEval23    # train-labels-subtask-3.{txt,template}
   mipd_dir: data/raw/MIPD            # validation.csv
@@ -23,6 +21,10 @@ data:
 
 outputs_dir: outputs                 # private, git-ignored: raw generations + run_info
 results_dir: results                 # committed: aggregate CSVs + plots only
+
+eval_models: [bielik, pllum, gemma]  # the evaluated models: length filter tokenizers, evaluate.py, prompt selection
+selected_prompts_file: prompts/selected.txt
+heldout_sizes: {semeval: 800, mipd: 1000}   # items in the held-out run; used only for the runtime extrapolation
 
 bootstrap_n: 1000
 routing_coverage_step: 0.05

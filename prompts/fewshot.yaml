@@ -1,0 +1,66 @@
+# Few-shot examples for prompt type C, per dataset:
+#   none        one shared example with no technique
+#   per_label   one example per technique, whose ONLY gold label is that technique
+#   two_labels  one shared example with exactly two techniques
+# Shown in the prompt in this order: none, per_label in label-id order (labels.yaml), two_labels.
+#
+# Only item IDs are stored here. Texts and gold labels are loaded from data/raw/ at run time,
+# so no dataset text is committed. Each example answer shows the gold decisions only (no confidence).
+# ID format: SemEval "{article_id}_{paragraph_no}"; MIPD "mipd_{split}_{row}" (0-based row in {split}.csv).
+#
+# No leakage:
+# - SemEval: examples come from the train split. Their whole source articles are removed from the
+#   calibration pool before sampling (prepare_data.py). The examples were drawn from as few articles
+#   as possible (10 articles, see the comments) to keep the pool large. Dev (evaluation) is never used.
+# - MIPD: examples come from the train split; calibration uses validation, evaluation uses test.
+# - Checked: no example text (and, for MIPD, no example title) appears in the calibration or evaluation splits.
+#
+# Chosen for shortness: the shortest real text per slot (SemEval: titles excluded, at most 60 words;
+# MIPD: no scraping boilerplate or comment spam, and no slur-heavy texts that could trigger refusals).
+# Approved by the team.
+
+semeval:
+  split: train
+  none: "2573_29"                                      # 15 words
+  per_label:
+    Name_Calling-Labeling: "2563_25"                   # 34 words
+    Guilt_by_Association: "25149_17"                   # 32 words
+    Doubt: "252_7"                                     # 22 words
+    Appeal_to_Hypocrisy: "2563_9"                      # 38 words
+    Questioning_the_Reputation: "25149_15"             # 12 words
+    Flag_Waving: "252_9"                               #  9 words
+    Appeal_to_Authority: "25189_9"                     # 46 words
+    Appeal_to_Popularity: "2513_11"                    # 22 words
+    Appeal_to_Values: "25189_17"                       # 31 words
+    Appeal_to_Fear-Prejudice: "2513_15"                # 11 words
+    Straw_Man: "252_42"                                # 56 words
+    Red_Herring: "2513_25"                             # 34 words
+    Whataboutism: "2573_31"                            # 42 words
+    Causal_Oversimplification: "25142_11"              # 24 words
+    False_Dilemma-No_Choice: "2586_17"                 # 55 words
+    Consequential_Oversimplification: "2563_29"        # 50 words
+    Slogans: "2513_5"                                  #  9 words
+    Conversation_Killer: "25149_7"                     # 40 words
+    Appeal_to_Time: "2567_9"                           # 30 words
+    Loaded_Language: "2531_5"                          # 23 words
+    Obfuscation-Vagueness-Confusion: "2531_13"         # 17 words
+    Exaggeration-Minimisation: "252_57"                # 14 words
+    Repetition: "2513_17"                              # 44 words
+  two_labels: "2531_23"                                # Questioning_the_Reputation + Red_Herring, 19 words
+
+mipd:
+  split: train
+  none: "mipd_train_01977"                             # 63 words
+  per_label:
+    CHERRY_PICKING: "mipd_train_03895"                 # 67 words
+    QUOTE_MINING: "mipd_train_08729"                   # 109 words
+    ANECDOTE: "mipd_train_05465"                       # 128 words
+    WHATABOUTISM: "mipd_train_07507"                   # 58 words
+    STRAWMAN: "mipd_train_05751"                       # 46 words (ends with scraped "Musisz się zalogować..." line)
+    LEADING_QUESTIONS: "mipd_train_10445"              # 217 words (shortest is 956 words of comment spam)
+    EMOTIONAL_CONTENT: "mipd_train_04776"              # 120 words (shortest one is slur-heavy)
+    FALSE_CAUSE: "mipd_train_09625"                    # 81 words
+    EXAGGERATION: "mipd_train_06988"                   # 54 words
+    REFERENCE_ERROR: "mipd_train_08239"                # 48 words
+    MISLEADING_CLICKBAI: "mipd_train_07967"            # 58 words
+  two_labels: "mipd_train_10323"                       # CHERRY_PICKING + FALSE_CAUSE, 80 words

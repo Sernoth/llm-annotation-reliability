@@ -30,7 +30,7 @@ Both tasks are Polish and **multi-label**: an item can have several labels or no
 
 - Use the **official label names** from each dataset (e.g. "Doubt", not "Casting Doubt").
 - Many labels are rare (under 1%), so code must handle labels with very few or zero positives in a sample without crashing (e.g. AUROC undefined).
-- SemEval items need their **source article ID**. Sampling and bootstrap are done by article.
+- SemEval items need their **source article ID**: the bootstrap is clustered by article. The calibration sample is drawn per paragraph (stratified), so it spans many articles.
 - **Long texts are removed, never truncated.** Items longer than `max_text_tokens` (config; counted with each model's tokenizer, maximum taken) are dropped before sampling. Report how many were removed and their label distribution.
 
 ### Data handling (hard constraints)
@@ -49,7 +49,7 @@ About 11–12B parameters each. All runs, local and on the cluster, use Hugging 
 
 ## Item samples
 
-- **Calibration:** 200 SemEval train paragraphs (stratified, sampled by source article) + 200 MIPD val articles (stratified).
+- **Calibration:** 200 SemEval train paragraphs (stratified paragraph sample across many articles; article IDs kept for the bootstrap) + 200 MIPD val articles (stratified).
 - **Evaluation:** SemEval-PL dev (800 paragraphs) + stratified sample of 1,000 MIPD test articles.
 - Sample IDs are fixed and saved to a file once, then reused by every run (they are shared with a second team).
 - Prompt selection, aggregation rules and thresholds use **only calibration data**, and are frozen before any evaluation run.
@@ -57,10 +57,11 @@ About 11–12B parameters each. All runs, local and on the cluster, use Hugging 
 ## Prompts
 
 - All prompts are in Polish and live in `prompts/` (never hard-coded).
-- 3 types: **A** technique names only, **B** names + official annotation definitions, **C** paraphrased annotation rubric.
-- Each type has one instruction text, run with two label-name languages:
-  - **v1** original English label names
-  - **v2** byte-identical text + Polish label names
+- 3 types: **A** technique names only, **B** names + official annotation definitions, **C** names + worked examples (few-shot).
+- Each type has one Polish instruction text, run with two label languages:
+  - **v1** original English label names and original English definitions
+  - **v2** byte-identical instruction text + Polish label names and Polish definitions (translations verified by the team)
+- **Few-shot examples (type C):** per dataset, one shared example with no technique, one example per technique whose only gold label is that technique, and one shared example with two techniques (SemEval 25, MIPD 13). As short as possible, listed by ID only in `prompts/fewshot.yaml` (texts are loaded from the raw data, never committed). Example answers show gold decisions only, no confidence. **No leakage:** examples come from the train splits only; SemEval example articles are removed from the calibration pool (drawn from as few articles as possible); nothing from the evaluation splits.
 - **Calibration phase: all 6 prompts.** At its end, 3 prompts (one per type: English or Polish label names) are selected by majority-vote macro-F1 averaged over models and datasets, never by AUROC or another confidence-signal metric. They are written to `prompts/selected.txt`.
 - **Evaluation phase: only the 3 prompts in `prompts/selected.txt`.**
 
@@ -88,7 +89,7 @@ The prediction is the **majority vote of the 5 sampled reruns** within a prompt.
 ## Evaluation
 
 - Correctness = majority decision equals gold, per item–label pair.
-- AUROC of each signal for predicting correctness, per model, dataset and label. Positive and negative gold are reported separately.
+- AUROC of each signal for predicting correctness, per model, dataset and prompt (pooled over labels; not per label, since most labels have only a few positives). Positive and negative gold are reported separately.
 - Also: macro-F1, micro-F1, per-label F1, risk–coverage curve (AURC), and ECE for signals that are probabilities.
 - Item-level F1 = 1 when both predicted and gold label sets are empty.
 - 95% CIs from 1,000 bootstrap resamples, **clustered by source article**.

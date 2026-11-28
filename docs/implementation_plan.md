@@ -19,8 +19,8 @@
 
 | Requirement | How this plan implements it |
 |---|---|
-| "first 200 items from each dataset (stratified split)" | Calibration sets from the Phase-1 plan: **200 SemEval-PL *train* paragraphs** (sampled by source article) and **200 MIPD *validation* articles**, both stratified by label. Fixed seed. Item IDs are saved so the sibling team can use the same items. |
-| "6 prompts in Polish" | The 3 prompt **types** from the Phase-1 report: **A** names only, **B** names + official annotation definitions, **C** paraphrased annotation rubric. Each type has one Polish instruction text, run twice: **v1** with the original **English** label names and **v2** with the identical text and **Polish** label names. 3 types × 2 = 6 prompts. v1 vs v2 isolates the label-language effect. |
+| "first 200 items from each dataset (stratified split)" | Calibration sets from the Phase-1 plan: **200 SemEval-PL *train* paragraphs** (stratified paragraph sample across many articles; article IDs kept for the clustered bootstrap) and **200 MIPD *validation* articles**, both stratified by label. Fixed seed. Item IDs are saved so the sibling team can use the same items. |
+| "6 prompts in Polish" | 3 prompt **types**: **A** names only, **B** names + official annotation definitions, **C** names + worked examples (few-shot: one with no technique, one per technique, one with two techniques; see §4.3). Each type has one Polish instruction text, run twice: **v1** with the original **English** label names and definitions, and **v2** with the identical instruction text and **Polish** label names and definitions (translations verified by the team). 3 types × 2 = 6 prompts. v1 vs v2 isolates the effect of the label language. |
 | "we will choose 3 prompts out of that" | The 6 prompts are calibration-only. `evaluate.py` ranks them and writes the **3 selected prompts** (one per type) to `prompts/selected.txt`; see §7.3. Only those 3 go into the held-out evaluation. |
 | "report all metrics mentioned in the phase 1 plan" | See §7: macro-, micro- and per-label F1, Spearman (item consistency vs item F1), AUROC (overall, per label, gold-positive vs gold-negative), AURC, ECE, 1,000× article-level bootstrap 95% CIs, routing curves with item-level workload (items needing review), and errors among accepted positive/negative predictions. All signals: self-consistency, decision-token log-probability, verbalised confidence, cross-prompt entropy, cross-model agreement, label prior and random. |
 | "inference time, hardware, memory – measured" | See §6: wall time per model load / per call / total, tokens/s, peak GPU memory (allocated + reserved), peak CPU RSS, GPU model, driver/CUDA, node name and Slurm job ID, all written to `run_info.json` per job. |
@@ -39,13 +39,15 @@ code/
   .gitignore                # data/raw, data/splits/*.jsonl, outputs/, slurm_logs/, hf_cache/
   prompts/
     prompts.yaml            # the 6 prompt templates (Polish)
-    labels.yaml             # per dataset: label ids, raw keys, EN/PL names, PL definitions, PL rubric
-  prepare_data.py           # load -> filter long -> stratified sample -> data/splits/
-  llm.py                    # load model, generate (samples + greedy), decision log-probs, measurements; mock backend
-  parse_output.py           # parse model output -> per-label decision/confidence + char offsets
-  run_inference.py          # main loop, resumable, writes outputs/raw/...
-  metrics.py                # pure metric functions (auroc, aurc, ece, bootstrap, routing curve)
-  evaluate.py               # builds the decision table, computes all signals + metrics -> results/
+    labels.yaml             # per dataset: label ids, raw keys, EN/PL names, EN/PL definitions
+    fewshot.yaml            # IDs of the few-shot examples per dataset (prompt type C); no text
+  src/                      # all code; scripts are run from the repository root: python src/<script>.py
+    prepare_data.py         # load -> filter long -> stratified sample -> data/splits/
+    llm.py                  # load model, generate (samples + greedy), decision log-probs, measurements; mock backend
+    parse_output.py         # parse model output -> per-label decision/confidence + char offsets
+    run_inference.py        # main loop, resumable, writes outputs/raw/...
+    metrics.py              # pure metric functions (auroc, aurc, ece, bootstrap, routing curve)
+    evaluate.py             # builds the decision table, computes all signals + metrics -> results/
   slurm/
     setup_env.sh            # one-time venv creation on the login node
     download_models.py      # pre-download models into HF_HOME on the login node
@@ -57,7 +59,7 @@ code/
   results/                  # committed: aggregate CSVs + plots only
 ```
 
-`requirements.txt` (pin the versions after the first working install): `torch`, `transformers>=4.50` (Gemma-3), `accelerate`, `pandas`, `numpy`, `scikit-learn`, `scipy`, `pyyaml`, `psutil`, `matplotlib`, `tqdm`.
+`requirements.txt` (pin the versions after the first working install): `torch`, `transformers>=4.50` (Gemma-3), `accelerate`, `pandas`, `numpy`, `scikit-learn`, `scipy`, `pyyaml`, `matplotlib`, `tqdm` (peak RAM is read with the standard-library `resource` module).
 
 ## 3. `config.yaml`
 
@@ -68,7 +70,7 @@ max_text_tokens: 4000        # items longer than this (max over the 3 tokenizers
 n_samples: 5
 temperature: 0.7
 top_p: 0.95
-max_new_tokens_per_label: 10  # max_new_tokens = 40 + n_labels * this value
+max_new_tokens_per_label: 16  # max_new_tokens = 40 + n_labels * this value (raised from 10: pretty-printed JSON needs ~12 tokens/label)
 
 models:                       # short name -> HF id (verify the exact ids and licences)
   bielik: speakleash/Bielik-11B-v3.0-Instruct
@@ -100,9 +102,9 @@ semeval:
     - id: 1
       raw: "Name_Calling-Labeling"      # exactly as in the dataset files
       name_en: "Name Calling or Labeling"
-      name_pl: "..."                     # Polish translation, reviewed by the team
-      def_pl: "..."                      # Polish translation of the official guideline definition
-      rubric_pl: "..."                   # paraphrased rubric in Polish (prompt type C)
+      def_en: "..."                      # official English definition
+      name_pl: "..."                     # Polish translation, verified by the team
+      def_pl: "..."                      # Polish translation of def_en, verified by the team
     # ... 23 labels
 mipd:
   unit_pl: "artykuł internetowy"
@@ -113,7 +115,7 @@ mipd:
       # ... 11 labels
 ```
 
-Use the **official** label names (the Phase-1 review flagged "Doubt" vs "Casting Doubt" and "Emotional content" vs "appeal to emotion"). Claude Code drafts the Polish translations, definitions and rubric paraphrases from the SemEval-2023 guidelines and the MIPD annotation guidelines and marks every one as `# TODO review` for the team.
+Use the **official** label names (the Phase-1 review flagged "Doubt" vs "Casting Doubt" and "Emotional content" vs "appeal to emotion"). The English definitions come from the SemEval-2023 Task 3 overview paper (Figure 1) and the MIPD paper (Section 3). The Polish names and definitions were drafted by Claude Code and verified by the team.
 
 ### 4.2 `prompts.yaml`
 
@@ -122,10 +124,10 @@ Six entries:
 | id | type | labels |
 |---|---|---|
 | A_v1 / A_v2 | A: names only | EN / PL |
-| B_v1 / B_v2 | B: names + official definitions | EN / PL |
-| C_v1 / C_v2 | C: paraphrased rubric | EN / PL |
+| B_v1 / B_v2 | B: names + official definitions | EN / PL (names and definitions) |
+| C_v1 / C_v2 | C: names + worked examples | EN / PL |
 
-Each entry holds `id`, `type` (A/B/C), `label_lang` (en/pl), `label_field` (`none`, `def_pl` or `rubric_pl`) and a `template`. The `template` text of `X_v1` and `X_v2` must be byte-identical (a check in `run_inference.py` asserts it at start-up). Templates are identical across datasets; only `{unit}`, `{labels_block}` and `{text}` change. Placeholders are filled with `str.replace`, **not** `str.format`, so the JSON braces in the template need no escaping.
+Each entry holds `id`, `type` (A/B/C), `label_lang` (en/pl) and a `template`; type C entries also hold an `example_template`. The `template` text of `X_v1` and `X_v2` must be byte-identical (a check in `run_inference.py` asserts it at start-up). Templates are identical across datasets; only `{unit}`, `{labels_block}`, `{examples_block}` (type C) and `{text}` change. Placeholders are filled with `str.replace`, **not** `str.format`, so the JSON braces in the template need no escaping.
 
 Example (A_v2 = names only, Polish labels):
 
@@ -133,7 +135,6 @@ Example (A_v2 = names only, Polish labels):
 - id: A_v2
   type: A
   label_lang: pl
-  label_field: none
   template: |
     Jesteś ekspertem w analizie technik perswazji i manipulacji w tekstach w języku polskim.
     Przeczytaj poniższy tekst ({unit}) i dla każdej z wymienionych technik zdecyduj, czy występuje w tekście.
@@ -152,22 +153,38 @@ Example (A_v2 = names only, Polish labels):
     Podaj odpowiedź dla wszystkich technik. Przykład: {"1": [0, 90], "2": [1, 65]}
 ```
 
-`labels_block` is built in code: `"{id}. {name}"` for type A and `"{id}. {name}: {def_pl or rubric_pl}"` for types B and C, where `name` is `name_en` or `name_pl` according to `label_lang`. A_v1 uses the **same template text** as A_v2 with `label_lang: en`. Only the label names differ, which makes the EN-vs-PL comparison clean. The definitions and rubric texts are in Polish in every variant; only the label names switch language.
+`labels_block` is built in code: `"{id}. {name}"` for types A and C and `"{id}. {name}: {definition}"` for type B, where `name`/`definition` are `name_en`/`def_en` for `label_lang: en` and `name_pl`/`def_pl` for `label_lang: pl`. A_v1 uses the **same template text** as A_v2 with `label_lang: en`. The Polish instruction text is the same in every variant; only the label block (names, and for B the definitions) switches language, which makes the EN-vs-PL comparison clean.
 
 **Why numeric keys and the compact `[decision, confidence]` format:** parsing does not depend on the label language, the output is about 8 tokens per label (generation time is dominated by output length), and the decision digit is a single token whose log-probability is easy to locate.
+
+### 4.3 Few-shot examples (`fewshot.yaml`, prompt type C)
+
+- **Examples per dataset**, always in this order:
+  1. `none`: one shared example with no technique;
+  2. `per_label`: one example per technique, whose **only** gold label is that technique, in label-id order (23 for SemEval, 11 for MIPD);
+  3. `two_labels`: one shared example with exactly two techniques.
+
+  That is 25 examples for SemEval and 13 for MIPD. Each is the **shortest** suitable real text for its slot (SemEval: no titles, at most 60 words; MIPD: no scraping boilerplate, comment spam or slur-heavy texts that could trigger refusals). The team approves the list.
+- `fewshot.yaml` stores only the **item IDs** (and the source split). Texts and gold labels are loaded from `data/raw/` at run time, so no dataset text is committed.
+- Each example is rendered with the prompt's `example_template`: the text, then the answer with **gold decisions only, no confidence** (e.g. `{"1": 0, "2": 1}`). A fixed confidence value would anchor the model's verbalised confidence. The instruction tells the model to still give both decision and confidence in its own answer.
+- **No leakage:**
+  - SemEval examples come from the **train** split; their whole **source articles are removed from the calibration pool** before sampling (§5). To keep the pool large, the examples are drawn from as few articles as possible (10 of the 145 train articles). The dev split (evaluation) is never used.
+  - MIPD examples come from the **train** split; calibration uses validation and evaluation uses test.
+  - `prepare_data.py` asserts that no example ID or example text appears in the calibration sample.
+- The same examples are used for v1 and v2, and for every model; only the label names in the label block change.
 
 The whole prompt goes into a **single user message** (no system message), because Gemma-3's chat template has no separate system role. Apply `tokenizer.apply_chat_template(..., add_generation_prompt=True)`.
 
 ## 5. Data preparation (`prepare_data.py`)
 
-1. **Load** both datasets into one common format: `item_id, article_id, text, labels (list of label ids)`. For MIPD, `article_id = item_id`. For SemEval, `item_id = f"{article_id}_{paragraph_no}"`. Reuse the loading logic from the team's EDA notebook; map raw label strings to ids through `labels.yaml` and fail loudly on unknown labels.
+1. **Load** both datasets into one common format: `item_id, article_id, text, labels (list of label ids)`. For MIPD, `item_id = f"mipd_{split}_{row:05d}"` (0-based row in `{split}.csv`) and `article_id = item_id`. For SemEval, `item_id = f"{article_id}_{paragraph_no}"`. Reuse the loading logic from the team's EDA notebook; map raw label strings to ids through `labels.yaml` and fail loudly on unknown labels.
    - SemEval: the **train** split, Polish only.
    - MIPD: the **validation** split.
 2. **Filter long texts:** compute the token count with all three model tokenizers (tokenizers only, no GPU; `tiny`/`mock` are skipped) and remove items with `max_count > max_text_tokens`. Print and save the number removed and the label distribution of removed vs kept items (`results/{dataset}_length_filter.csv`).
 3. **Stratified sample of `calib_size` items** (fixed seed):
    - Stratification key per item = its **rarest** label (by training frequency), or `"none"` if unlabeled. Keys with fewer than 2 items are merged into `"rare"`. This is a simple, understandable proxy for multi-label stratification.
-   - MIPD: `train_test_split(..., train_size=200, stratify=key)`.
-   - SemEval (grouped by article): `StratifiedGroupKFold(n_splits=round(N/200), shuffle=True)` with `groups=article_id`. Take the fold whose size is closest to 200; it will be about 190–210 paragraphs, which is reported as is because articles are not split.
+   - SemEval: first remove every paragraph of the **few-shot example articles** (§4.3) from the pool.
+   - Both datasets: `train_test_split(..., train_size=200, stratify=key)`. For SemEval this samples **paragraphs**, not whole articles. Whole-article sampling (`StratifiedGroupKFold`) was tried first: a 197-paragraph fold held only 12 articles, too few clusters for the article-level bootstrap. The paragraph sample spans many articles, and `article_id` is kept for the clustered bootstrap.
 4. **Save** `data/splits/{dataset}_calibration.jsonl` (full items, git-ignored), `data/splits/{dataset}_calibration_ids.txt` (committed, shared with the sibling team), and `results/{dataset}_calibration_distribution.csv` (per-label counts: full split vs sample, as a sanity check).
 
 **Done when:** both files exist, the label shares in the sample are close to the full split, and a rerun with the same seed gives identical IDs.
@@ -203,19 +220,19 @@ generate(model, tokenizer, prompt_text, n_samples, seed, max_new_tokens, tempera
 ### 6.3 Main loop (`run_inference.py`)
 
 ```
-python run_inference.py --model bielik --dataset all [--limit N] [--prompts ...] [--n-samples K]
+python src/run_inference.py --model bielik --dataset all [--limit N] [--prompts ...] [--n-samples K]
 ```
 
 - For each dataset → for each of the 6 prompts → for each item: build the prompt and `seed = config.seed + stable_hash(item_id) % 1_000_000` (same seed across models and prompts), generate, parse, and append **one JSON line per output** to `outputs/raw/{model}/{dataset}/{prompt_id}.jsonl`.
 - **Resume:** at start, read the existing file and skip `item_id`s already complete (all 6 outputs present).
-- Record per line: `model, dataset, prompt_id, item_id, run, seed, text, parsed, n_input_tokens, n_output_tokens, gen_time_s`.
-- **Measurements → `outputs/raw/{model}/run_info.json`** (merged across resumed jobs): hostname, `SLURM_JOB_ID`, GPU name and count (`torch.cuda.get_device_name`), driver/CUDA version (`nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv`), CPU model, torch/transformers versions, model load time, **peak GPU memory** (`torch.cuda.max_memory_allocated` and `max_memory_reserved`, reset per dataset), **peak CPU RSS** (`resource.getrusage(...).ru_maxrss`), and total wall time per dataset. The first call per model is a warm-up and is timed separately.
-- Print progress with `tqdm`: items done, s/item, and a running tokens/s figure.
+- Record per line: `model, dataset, prompt_id, item_id, run, seed, decoding, text, parsed` (with `lp0`, `lp1`, `p1` per label), `parse_errors, parse_ok, n_labels_parsed, truncated, n_input_tokens, n_output_tokens, gen_time_s`.
+- **Measurements → `outputs/raw/{model}/run_info.json`** (one entry per job, appended across resumed jobs): node name, `SLURM_JOB_ID`, CPU, GPU name and count, CUDA, Python/torch/transformers versions, model load time, warm-up time (the first call per model is a warm-up and is timed separately), and per dataset the wall time and the **peak GPU memory** (`torch.cuda.max_memory_allocated` and `max_memory_reserved`, reset per dataset) and **peak CPU RSS** (`resource.getrusage(...).ru_maxrss`). The GPU driver version is in the Slurm log (`run_model.sh` prints `nvidia-smi`). Token counts and generation times are not repeated here: every output line holds them, and `evaluate.py` sums them.
+- Print progress with `tqdm`: items done and s/item.
 
 ## 7. Evaluation (`evaluate.py` + `metrics.py`)
 
 ```
-python evaluate.py --dataset semeval    # reads whatever models are available in outputs/raw/
+python src/evaluate.py --dataset semeval    # reads whatever models are available in outputs/raw/
 ```
 
 ### 7.1 Decision table
@@ -225,7 +242,7 @@ Build one long table (pandas): one row per **(model, prompt, item, label)** with
 - `gold` (0/1); the 5 sampled decisions; `majority` (failed samples are excluded; ties go to 0 with consistency 0.5, which is documented); `greedy`; `correct = majority == gold`.
 - Signals, each oriented so that higher means "more likely correct":
   - `consistency` = share of valid samples agreeing with the majority.
-  - `logprob` = mean over samples of P(majority decision) from `p1`; also `logprob_greedy` from the greedy output.
+  - `logprob` = mean over samples of P(majority decision) from `p1`.
   - `verbal` = mean over samples of P(majority decision), where one sample's P(label=1) = c/100 if d=1 else 1−c/100.
   - `prompt_entropy` = 1 − normalised entropy of the majority decisions across prompts (same model, item, label). Computed twice: over all 6 prompts (calibration analysis) and over the 3 selected prompts only, which is what the held-out run will have. Thresholds for this signal are fitted on the 3-prompt version.
   - `cross_model` = share of the other available models whose majority (same prompt) agrees. NaN when only one model has been run.
@@ -237,16 +254,16 @@ Build one long table (pandas): one row per **(model, prompt, item, label)** with
 | Group | Metrics | Output file |
 |---|---|---|
 | Annotation quality | macro-F1, micro-F1, per-label F1 for the majority vote and the greedy output; parse-failure rate | `quality.csv`, `per_label_f1.csv` |
-| **Primary:** consistency vs correctness | **AUROC of each signal for predicting `correct`**: pooled over labels, per label (when both classes are present), and separately for gold-positive and gold-negative decisions | `auroc.csv`, `auroc_per_label.csv` |
+| **Primary:** consistency vs correctness | **AUROC of each signal for predicting `correct`**: pooled over labels, and separately for gold-positive and gold-negative decisions (no per-label AUROC: most labels have 0–3 positives in a 200-item sample) | `auroc.csv` |
 | Selective prediction | AURC (risk = error rate among accepted, coverage = share accepted) | `aurc.csv` |
-| Calibration | ECE (10 equal-width bins) for `verbal`, `logprob`, `logprob_greedy` | `ece.csv` |
+| Calibration | ECE (10 equal-width bins) for `verbal` and `logprob` | `ece.csv` |
 | Item level | item F1 (= 1 when both sets are empty); item consistency = mean label consistency; Spearman ρ between them | `item_spearman.csv` |
 | Uncertainty | 95% CI from 1,000 bootstrap resamples **of articles** for AUROC, AURC, macro-F1 and Spearman | columns `ci_low`, `ci_high` in the files above |
 | Routing | for coverage 0, 0.05, …, 1 per signal: accept the top-c decisions, replace the rest with gold; hybrid macro-F1; items needing review (any label deferred), as a count and as a share of all items (conversion to hours is done later in the report); error rate among accepted **positive** vs accepted **negative** predictions | `routing.csv` + `routing_{dataset}_{model}.png` |
 | Sampling variability / prompt sensitivity | mean consistency and share of unanimous decisions per prompt; pairwise agreement between the prompts' majority decisions; **label language** (v1 vs v2): Δ macro-F1 and Δ AUROC per type, with paired bootstrap CI | `variability.csv`, `prompt_pairs.csv` |
 | Runtime | per model: GPU, load time, total GPU hours, s per (item, prompt), input/output tokens/s, peak GPU memory, peak RAM; plus a clearly labelled **extrapolation** to the full held-out run (1,800 items × **3** prompts × 6 outputs = 32,400 generations per model) | `runtime.csv` |
 
-`metrics.py` holds only pure functions on numpy arrays (`auroc`, `aurc`, `ece`, `risk_coverage`, `routing_curve`, `cluster_bootstrap(fn, df, cluster_col, n, seed)`). Use `sklearn.metrics.roc_auc_score` and `f1_score` and `scipy.stats.spearmanr`. Each function gets a 2–3 line docstring stating the definition used, because the definitions go into the report.
+`metrics.py` holds only pure functions on numpy arrays (`auroc`, `aurc`, `ece`, `routing_curve`, `cluster_bootstrap(fn, df, cluster_col, n, seed)`). AUROC uses the Mann-Whitney rank formula and F1 a direct count; both equal `sklearn.metrics.roc_auc_score` / `f1_score` but are much faster inside the bootstrap. Spearman uses `scipy.stats.spearmanr`. Each function gets a 2–3 line docstring stating the definition used, because the definitions go into the report.
 
 ### 7.3 Prompt selection (last step of this phase)
 
@@ -268,12 +285,12 @@ All results go to `results/{dataset}/`. These are aggregate numbers only, with n
 ### 8.1 Local (no GPU needed)
 
 ```bash
-python -m venv venv && source venv/bin/activate && pip install -r requirements.txt
-python parse_output.py                                              # parser self-test
-python prepare_data.py --config config.yaml                         # needs data/raw/
-python run_inference.py --model mock --dataset all --limit 10       # full pipeline, seconds
-python evaluate.py --dataset semeval && python evaluate.py --dataset mipd
-python run_inference.py --model tiny --dataset semeval --limit 2 --prompts A_v1,A_v2 --n-samples 2   # real HF path on CPU
+python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+python src/parse_output.py                                              # parser self-test
+python src/prepare_data.py --config config.yaml                         # needs data/raw/
+python src/run_inference.py --model mock --dataset all --limit 10       # full pipeline, seconds
+python src/evaluate.py --dataset semeval && python src/evaluate.py --dataset mipd
+python src/run_inference.py --model tiny --dataset semeval --limit 2 --prompts A_v1,A_v2 --n-samples 2   # real HF path on CPU
 ```
 
 **Done when:** mock produces all results files and plots without errors, tiny produces outputs with real log-probs (parse failures are expected from a 0.5B model), and a rerun of the same command skips the completed items.
@@ -291,44 +308,30 @@ srun -p student -A GROUP_NAME --gres=gpu:1 --mem=16G --time=00:20:00 --pty bash
   exit
 ```
 
-- The `stud-*` teaching nodes have RTX 6000 Blackwell GPUs (96 GB). They need a torch build with CUDA ≥ 12.8. A100 nodes work with any recent build. `slurm/setup_env.sh` creates the venv in `/home2/<group>/<login>/` on the login node and installs torch from the matching index URL.
-- `slurm/download_models.py`: run once on the login node with `HF_HOME=/home2/<group>/<login>/hf_cache` (about 75 GB for the three models). Jobs then run with `HF_HUB_OFFLINE=1`, which works whether or not compute nodes have internet. Accept the Gemma licence and run `hf auth login` first.
-- Copy the data with `rsync -av -e "ssh -J LOGIN_MINI@ssh.mini.pw.edu.pl" data/raw/ LOGIN_EDEN@eden.mini.pw.edu.pl:~/code/data/raw/`, then `chmod -R go-rwx data/` (SemEval terms).
+- The `stud-*` teaching nodes have RTX 6000 Blackwell GPUs (96 GB). They need a torch build with CUDA ≥ 12.8. A100 nodes work with any recent build. `slurm/setup_env.sh` creates `.venv` inside the cloned repository (home is shared with the compute nodes) and installs torch from the matching index URL (`TORCH_CUDA`, default `cu128`).
+- `slurm/download_models.py`: run once on the login node after `hf auth login` (Bielik and Gemma are gated). It downloads the `eval_models` into `HF_HOME` (default `$HOME/hf_cache`, about 71 GB) and checks that each tokenizer loads offline. Jobs then run with `HF_HUB_OFFLINE=1`, which works whether or not compute nodes have internet.
+- Copy `data/raw` and `data/splits` (both git-ignored) with `rsync`, then `chmod -R go-rwx data/` (SemEval terms).
 
-`slurm/run_model.sh` (one job per model, the three run in parallel):
-
-```bash
-#!/usr/bin/env bash
-#SBATCH --partition=student
-#SBATCH --account=GROUP_NAME
-#SBATCH --gres=gpu:1
-#SBATCH --cpus-per-task=8
-#SBATCH --mem=64G
-#SBATCH --time=24:00:00
-#SBATCH --output=slurm_logs/%x-%j.log
-set -euo pipefail
-MODEL=$1; shift
-source venv/bin/activate
-export HF_HOME=/home2/GROUP_NAME/LOGIN/hf_cache HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
-nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
-python run_inference.py --model "$MODEL" "$@"
-```
+`slurm/run_model.sh` (one job per model, the three run in parallel) requests 1 GPU on the `student` partition, 8 CPUs, 64 GB RAM and 24 h, activates `.venv`, sets `HF_HOME`, `HF_HUB_OFFLINE=1` and `TOKENIZERS_PARALLELISM=false`, logs `nvidia-smi`, and runs `python src/run_inference.py --model "$MODEL" "$@"`. The account is passed at submission, so the script has no placeholders:
 
 ```bash
 mkdir -p slurm_logs
-sbatch --job-name=smoke_bielik slurm/run_model.sh bielik --dataset all --limit 3     # first: tiny real run per model
-sbatch --job-name=bielik slurm/run_model.sh bielik --dataset all                    # then the full calibration run
-sacct -j JOBID --format=JobID,JobName,Elapsed,MaxRSS,AllocTRES%60                   # afterwards: Slurm's own measurements for the report
+sbatch --account=<group> --job-name=smoke_bielik --time=01:00:00 slurm/run_model.sh bielik --dataset all --limit 3   # first: tiny real run per model
+python slurm/smoke_report.py bielik                                                     # parse rate, truncation, s/item, EXTRAPOLATED full-run hours
+sbatch --account=<group> --job-name=bielik slurm/run_model.sh bielik --dataset all      # then the full calibration run (reuses the smoke outputs)
+sacct -j JOBID --format=JobID,JobName,Elapsed,MaxRSS,AllocTRES%60                       # afterwards: Slurm's own measurements for the report
 ```
 
-Always pass `--time` (the documentation warns that a job without it gets the queue maximum and may wait behind reservations). If a job hits the limit, resubmit the same command; it resumes. Run `evaluate.py` on the login node only if it is light (it is pandas only); otherwise use a CPU-only `srun`.
+The exact commands, including the copy back of `outputs/raw/`, are in the README section "Run on Eden".
 
-**Decision point after the smoke run:** look at `runtime.csv`. The calibration run is 400 items × 6 prompts × 6 outputs = 14,400 generations per model. If the measured s/item puts a model above roughly 24 h, cut `max_new_tokens`, batch several items per call, or switch `llm.py` to vLLM. Report the measured number either way, because the Phase-1 review asked for a compute budget. Note that the held-out run uses 3 prompts, not 6, so its cost per item is half the calibration run's; the reviewer's figure of 118,800 generations assumed 3 prompts for all items.
+Always pass `--time` (the documentation warns that a job without it gets the queue maximum and may wait behind reservations). If a job hits the limit, resubmit the same command; it resumes. **Only `run_inference.py` runs on Eden.** Copy `outputs/raw/` back to the local machine (it stays private and git-ignored) and run `evaluate.py` there: it is CPU-only, about 12 minutes for three models, almost all of it the 1,000 bootstrap resamples (`bootstrap_n` can be lowered while iterating; reported numbers use 1,000).
+
+**Decision point after the smoke run:** look at the output of `slurm/smoke_report.py` (measured s per (item, prompt) and the extrapolated full-run hours). The calibration run is 400 items × 6 prompts × 6 outputs = 14,400 generations per model. If the measured s/item puts a model above roughly 24 h, cut `max_new_tokens`, batch several items per call, or switch `llm.py` to vLLM. Report the measured number either way, because the Phase-1 review asked for a compute budget. Note that the held-out run uses 3 prompts, not 6, so its cost per item is half the calibration run's; the reviewer's figure of 118,800 generations assumed 3 prompts for all items.
 
 ## 9. Implementation order (for Claude Code)
 
 1. Scaffold the folders, `config.yaml`, `requirements.txt`, `.gitignore` and the README skeleton.
-2. `labels.yaml` (official names, Polish translations, definitions, rubric, all marked TODO-review) and the 6 entries of `prompts.yaml` (one text per type; v1 = v2 text).
+2. `labels.yaml` (official English names and definitions, verified Polish translations), the 6 entries of `prompts.yaml` (one text per type; v1 = v2 text) and `fewshot.yaml` (few-shot example IDs per dataset, team-approved).
 3. `prepare_data.py`; check the distribution CSVs.
 4. `parse_output.py` with its self-test.
 5. `llm.py` (mock first, then HF) and `run_inference.py`; local mock and tiny runs.
