@@ -21,5 +21,6 @@ for name in cfg["eval_models"]:
     hf_id = cfg["models"][name]
     path = snapshot_download(hf_id)
     size = sum(os.path.getsize(os.path.join(d, f)) for d, _, files in os.walk(path) for f in files)
-    AutoTokenizer.from_pretrained(hf_id, local_files_only=True)  # check that it loads offline
+    tokenizer_args = {"fix_mistral_regex": True} if hf_id == "CYFRAGOVPL/PLLuM-12B-chat" else {}
+    AutoTokenizer.from_pretrained(hf_id, local_files_only=True, **tokenizer_args)  # check that it loads offline
     print(f"{name}: {hf_id} -> {path} ({size / 1e9:.1f} GB), tokenizer loads offline", flush=True)
