@@ -16,6 +16,9 @@ import json
 import os
 from collections import Counter
 
+# Match the model cache used by slurm/download_models.py on this machine.
+os.environ.setdefault("HF_HOME", os.path.expanduser("~/hf_cache"))
+
 import numpy as np
 import pandas as pd
 import yaml

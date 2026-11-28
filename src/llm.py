@@ -13,6 +13,10 @@ import resource
 import sys
 import time
 
+# Keep local inference on the same cache used by slurm/download_models.py.
+# Respect an explicit HF_HOME (for example, a cluster-specific cache path).
+os.environ.setdefault("HF_HOME", os.path.expanduser("~/hf_cache"))
+
 import torch
 import transformers
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
