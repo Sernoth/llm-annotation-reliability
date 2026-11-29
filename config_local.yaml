@@ -1,0 +1,30 @@
+# Local Ollama run. Set the values below to the exact model names shown by `ollama list`.
+# Raw outputs and local evaluation results stay under outputs/local/ (git-ignored).
+seed: 2026
+calib_size: 200
+max_text_tokens: 6000
+n_samples: 5
+temperature: 0.7
+top_p: 0.95
+max_new_tokens_per_label: 16
+ollama_num_ctx: 16384
+
+models:
+  bielik: SpeakLeash/bielik-11b-v3.0-instruct:Q4_K_M
+  pllum: hf.co/mradermacher/PLLuM-12B-instruct-2512-GGUF:Q4_K_M
+  gemma: gemma3:12b-it-q4_K_M
+
+data:
+  semeval_dir: data/raw/SemEval23
+  mipd_dir: data/raw/MIPD
+  splits_dir: data/splits
+
+outputs_dir: outputs/local
+results_dir: outputs/local/results
+
+eval_models: [bielik, pllum, gemma]
+selected_prompts_file: outputs/local/selected_prompts.txt
+heldout_sizes: {semeval: 800, mipd: 1000}
+
+bootstrap_n: 1000
+routing_coverage_step: 0.05
