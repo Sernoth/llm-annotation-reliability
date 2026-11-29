@@ -102,7 +102,7 @@ def count_tokens(texts, cfg):
     counts = []
     for name in cfg["eval_models"]:
         hf_id = cfg["models"][name]
-        tokenizer_args = {"fix_mistral_regex": True} if hf_id == "CYFRAGOVPL/PLLuM-12B-chat" else {}
+        tokenizer_args = {"fix_mistral_regex": True} if hf_id == "CYFRAGOVPL/PLLuM-12B-instruct-2412" else {}
         tok = AutoTokenizer.from_pretrained(hf_id, **tokenizer_args)
         counts.append([len(ids) for ids in tok(texts, add_special_tokens=False)["input_ids"]])
         print(f"  tokenized with {name}", flush=True)

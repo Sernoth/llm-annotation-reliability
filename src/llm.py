@@ -29,7 +29,7 @@ def load_model(hf_id):
         return None, None, {"load_time_s": 0.0, "device": "none", "dtype": "none"}
     cuda = torch.cuda.is_available()
     dtype = torch.bfloat16 if cuda else torch.float32
-    tokenizer_args = {"fix_mistral_regex": True} if hf_id == "CYFRAGOVPL/PLLuM-12B-chat" else {}
+    tokenizer_args = {"fix_mistral_regex": True} if hf_id == "CYFRAGOVPL/PLLuM-12B-instruct-2412" else {}
     tokenizer = AutoTokenizer.from_pretrained(hf_id, **tokenizer_args)
     try:
         model = AutoModelForCausalLM.from_pretrained(hf_id, dtype=dtype, device_map="auto" if cuda else "cpu")
