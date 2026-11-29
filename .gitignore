@@ -8,6 +8,6 @@ data/raw
 # Processed splits contain text (SemEval is restricted); only *_ids.txt is committed
 data/splits/*.jsonl
 # Private: raw model outputs, run info, error-analysis exports
-outputs/
+outputs/local
 slurm_logs/
 hf_cache/

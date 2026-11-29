@@ -1,0 +1,70 @@
+{
+  "model": "tiny",
+  "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "jobs": [
+    {
+      "started": "2026-11-28T12:56:48",
+      "args": {
+        "config": "config.yaml",
+        "model": "tiny",
+        "dataset": "semeval",
+        "limit": 2,
+        "prompts": "A_v1,A_v2",
+        "n_samples": 2
+      },
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "torch": "2.15.0",
+        "transformers": "5.24.1"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 238.4,
+          "peak_cpu_rss_gb": 2.91
+        }
+      },
+      "load_info": {
+        "load_time_s": 22.91,
+        "device": "cpu",
+        "dtype": "torch.float32"
+      },
+      "warmup_time_s": 1.26,
+      "finished": "2026-11-28T13:01:11"
+    },
+    {
+      "started": "2026-11-28T18:31:58",
+      "args": {
+        "config": "config.yaml",
+        "model": "tiny",
+        "dataset": "semeval",
+        "limit": 2,
+        "prompts": "A_v1,A_v2",
+        "n_samples": 2
+      },
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "torch": "2.15.0",
+        "transformers": "5.24.1"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 0.0,
+          "peak_cpu_rss_gb": 2.52
+        }
+      },
+      "load_info": {
+        "load_time_s": 3.89,
+        "device": "cpu",
+        "dtype": "torch.float32"
+      },
+      "warmup_time_s": 1.13,
+      "finished": "2026-11-28T18:32:03"
+    }
+  ]
+}
