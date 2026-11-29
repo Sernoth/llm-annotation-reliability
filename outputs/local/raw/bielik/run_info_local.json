@@ -1,0 +1,232 @@
+{
+  "model": "bielik",
+  "model_id": "SpeakLeash/bielik-11b-v3.0-instruct:Q4_K_M",
+  "backend": "ollama",
+  "jobs": [
+    {
+      "started": "2026-11-28T19:58:46",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "all",
+        "limit": null,
+        "prompts": null,
+        "n_samples": null
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {},
+      "load_info": {
+        "load_time_s": 0.03,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 7.44
+    },
+    {
+      "started": "2026-11-28T20:12:38",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "semeval",
+        "limit": 3,
+        "prompts": "A_v1",
+        "n_samples": 1
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 196.71,
+          "peak_cpu_rss_gb": 0.35
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.03,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 4.7,
+      "finished": "2026-11-28T20:15:59"
+    },
+    {
+      "started": "2026-11-28T20:20:13",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "semeval",
+        "limit": 3,
+        "prompts": "A_v1",
+        "n_samples": 1
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 0.01,
+          "peak_cpu_rss_gb": 0.35
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.04,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 4.63,
+      "finished": "2026-11-28T20:20:17"
+    },
+    {
+      "started": "2026-11-28T20:27:22",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "semeval",
+        "limit": 3,
+        "prompts": "A_v1",
+        "n_samples": 5
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 368.09,
+          "peak_cpu_rss_gb": 0.33
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.13,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 5.43,
+      "finished": "2026-11-28T20:33:36"
+    },
+    {
+      "started": "2026-11-28T21:06:19",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "semeval",
+        "limit": 1000,
+        "prompts": null,
+        "n_samples": 5
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {},
+      "load_info": {
+        "load_time_s": 0.04,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 4.89
+    },
+    {
+      "started": "2026-11-28T21:07:28",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "semeval",
+        "limit": 20,
+        "prompts": null,
+        "n_samples": 5
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 7811.02,
+          "peak_cpu_rss_gb": 0.33
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.09,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 0.2
+    },
+    {
+      "started": "2026-11-29T10:07:57",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "bielik",
+        "dataset": "semeval",
+        "limit": 20,
+        "prompts": null,
+        "n_samples": 5
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 2808.92,
+          "peak_cpu_rss_gb": 0.38
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.02,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 3.8,
+      "finished": "2026-11-29T10:54:50"
+    }
+  ]
+}

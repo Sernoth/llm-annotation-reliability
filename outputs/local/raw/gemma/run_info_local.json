@@ -1,0 +1,103 @@
+{
+  "model": "gemma",
+  "model_id": "gemma3:12b-it-q4_K_M",
+  "backend": "ollama",
+  "jobs": [
+    {
+      "started": "2026-11-28T20:24:50",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "gemma",
+        "dataset": "semeval",
+        "limit": 3,
+        "prompts": "A_v1",
+        "n_samples": 1
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {},
+      "load_info": {
+        "load_time_s": 0.03,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 6.14
+    },
+    {
+      "started": "2026-11-28T20:43:30",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "gemma",
+        "dataset": "semeval",
+        "limit": 3,
+        "prompts": "A_v1",
+        "n_samples": 5
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 915.12,
+          "peak_cpu_rss_gb": 0.38
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.03,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 6.36,
+      "finished": "2026-11-28T20:58:52"
+    },
+    {
+      "started": "2026-11-29T15:09:45",
+      "args": {
+        "config": "config_local.yaml",
+        "model": "gemma",
+        "dataset": "semeval",
+        "limit": 20,
+        "prompts": null,
+        "n_samples": 5
+      },
+      "ollama_num_ctx": 16384,
+      "hardware": {
+        "node": "Mikoajs-MacBook-Air-2.local",
+        "slurm_job_id": null,
+        "cpu": "arm",
+        "python": "3.15.2",
+        "backend": "ollama",
+        "ollama_host": "http://localhost:11434",
+        "gpu_name": "managed by Ollama"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 18717.29,
+          "peak_cpu_rss_gb": 0.36
+        }
+      },
+      "load_info": {
+        "load_time_s": 0.11,
+        "device": "Ollama server",
+        "dtype": "managed by Ollama"
+      },
+      "warmup_time_s": 4.26,
+      "finished": "2026-11-29T21:32:31"
+    }
+  ]
+}
