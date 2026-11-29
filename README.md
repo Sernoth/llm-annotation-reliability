@@ -26,6 +26,7 @@ src/                 all code; run every script from the repository root (python
   metrics.py         pure metric functions
   evaluate.py        decision table, signals, metrics, prompt selection -> results/ (runs locally, CPU)
 slurm/               scripts for the Eden cluster
+notebooks/           exploratory analysis (eda.ipynb)
 data/raw/            [git-ignored] datasets as obtained
 data/splits/         *_calibration.jsonl [git-ignored, contains text], *_calibration_ids.txt [committed]
 outputs/             [git-ignored, private] raw generations, run_info.json, error-analysis exports

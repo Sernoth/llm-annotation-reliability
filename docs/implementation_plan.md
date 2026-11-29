@@ -52,6 +52,8 @@ code/
     setup_env.sh            # one-time venv creation on the login node
     download_models.py      # pre-download models into HF_HOME on the login node
     run_model.sh            # sbatch script, one job per model
+  notebooks/
+    eda.ipynb               # exploratory data analysis
   data/
     raw/                    # git-ignored; SemEval and MIPD as obtained
     splits/                 # *_calibration.jsonl (ignored), *_calibration_ids.txt (committed)
