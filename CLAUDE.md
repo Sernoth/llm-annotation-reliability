@@ -42,7 +42,7 @@ Both tasks are Polish and **multi-label**: an item can have several labels or no
 ## Models
 
 - `speakleash/Bielik-11B-v3.0-Instruct`
-- `CYFRAGOVPL/PLLuM-12B-chat`
+- `CYFRAGOVPL/PLLuM-12B-instruct-2412`
 - `google/gemma-3-12b-it`
 
 About 11–12B parameters each. All runs, local and on the cluster, use Hugging Face `transformers` only (bf16 on the cluster GPUs; needed for decision-token log-probabilities). Do not use Ollama or quantised models anywhere, and remove or ignore existing Ollama code. Local tests use the `mock` and `tiny` models on CPU.

@@ -76,7 +76,7 @@ max_new_tokens_per_label: 16  # max_new_tokens = 40 + n_labels * this value (rai
 
 models:                       # short name -> HF id (verify the exact ids and licences)
   bielik: speakleash/Bielik-11B-v3.0-Instruct
-  pllum: CYFRAGOVPL/PLLuM-12B-chat
+  pllum: CYFRAGOVPL/PLLuM-12B-instruct-2412
   gemma: google/gemma-3-12b-it
   tiny: Qwen/Qwen2.5-0.5B-Instruct   # local smoke tests only
   mock: mock                         # no model, random valid outputs, tests the pipeline
