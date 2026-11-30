@@ -45,6 +45,50 @@
       },
       "warmup_time_s": 36.0,
       "finished": "2026-11-29T13:03:26"
+    },
+    {
+      "started": "2026-11-29T20:44:40",
+      "args": {
+        "config": "config.yaml",
+        "model": "bielik",
+        "dataset": "all",
+        "limit": null,
+        "prompts": null,
+        "n_samples": null
+      },
+      "hardware": {
+        "node": "stud-2",
+        "slurm_job_id": "2050007",
+        "cpu": "x86_64",
+        "python": "3.12.3",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.24.1",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "gpu_count": 1,
+        "cuda_version": "12.8"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 15333.14,
+          "peak_cpu_rss_gb": 13.71,
+          "peak_gpu_mem_allocated_gb": 35.19,
+          "peak_gpu_mem_reserved_gb": 59.59
+        },
+        "mipd": {
+          "wall_time_s": 8972.25,
+          "peak_cpu_rss_gb": 13.71,
+          "peak_gpu_mem_allocated_gb": 39.79,
+          "peak_gpu_mem_reserved_gb": 90.36
+        }
+      },
+      "load_info": {
+        "load_time_s": 139.33,
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "gpu_mem_allocated_after_load_gb": 22.34
+      },
+      "warmup_time_s": 25.56,
+      "finished": "2026-11-30T03:32:35"
     }
   ]
 }

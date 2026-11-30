@@ -1,0 +1,50 @@
+{
+  "model": "bielik",
+  "hf_id": "speakleash/Bielik-11B-v3.0-Instruct",
+  "jobs": [
+    {
+      "started": "2026-11-29T12:53:55",
+      "args": {
+        "config": "config.yaml",
+        "model": "bielik",
+        "dataset": "all",
+        "limit": 3,
+        "prompts": null,
+        "n_samples": null
+      },
+      "hardware": {
+        "node": "stud-3",
+        "slurm_job_id": "2041613",
+        "cpu": "x86_64",
+        "python": "3.12.3",
+        "torch": "2.11.0+cu128",
+        "transformers": "5.24.1",
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "gpu_count": 1,
+        "cuda_version": "12.8"
+      },
+      "datasets": {
+        "semeval": {
+          "wall_time_s": 241.65,
+          "peak_cpu_rss_gb": 22.71,
+          "peak_gpu_mem_allocated_gb": 34.95,
+          "peak_gpu_mem_reserved_gb": 41.0
+        },
+        "mipd": {
+          "wall_time_s": 135.98,
+          "peak_cpu_rss_gb": 22.71,
+          "peak_gpu_mem_allocated_gb": 34.03,
+          "peak_gpu_mem_reserved_gb": 41.0
+        }
+      },
+      "load_info": {
+        "load_time_s": 154.83,
+        "device": "cuda:0",
+        "dtype": "torch.bfloat16",
+        "gpu_mem_allocated_after_load_gb": 22.34
+      },
+      "warmup_time_s": 36.0,
+      "finished": "2026-11-29T13:03:26"
+    }
+  ]
+}
