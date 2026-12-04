@@ -13,6 +13,7 @@ This README covers the **calibration (validation) phase**: 200 stratified items 
 | gemma | `google/gemma-3-12b-it` |
 
 All runs use Hugging Face `transformers` (bf16 on GPU), which gives the decision-token log-probabilities. All settings (seed, sample size, length limit, decoding, paths) are in `config.yaml`.
+
 ## Folder structure
 
 ```text
@@ -38,8 +39,14 @@ All runs use Hugging Face `transformers` (bf16 on GPU), which gives the decision
 ├── notebooks/           EDA and baseline
 └── docs/
 ```
+## Data
 
-## Item IDs
+Data is not distributed with this repository, you have to obtain it yourself:
+
+- **SemEval-2023 Task 3, Polish** (restricted, register [here](https://propaganda.math.unipd.it/semeval2023task3/index.html) to obtain it): put `train-labels-subtask-3.txt`, `train-labels-subtask-3.template`, `dev-labels-subtask-3.txt`, `dev-labels-subtask-3.template` in `data/raw/SemEval23/`.
+- **MIPD** (CC BY-NC-ND 4.0, [github.com/ArkadiusDS/MIPD](https://github.com/ArkadiusDS/MIPD)): put `train.csv`, `validation.csv`, `test.csv` in `data/raw/MIPD/`.
+
+### Item IDs
 
 The shared ID files (`data/splits/*_ids.txt`, `prompts/fewshot.yaml`) identify items as follows:
 
@@ -60,12 +67,7 @@ pip install -r requirements.txt
 hf auth login        # Bielik and Gemma are gated: accept their licences on Hugging Face first
 ```
 
-Data is not distributed with this repository, you have to obtain it yourself:
-
-- **SemEval-2023 Task 3, Polish** (restricted, register [here](https://propaganda.math.unipd.it/semeval2023task3/index.html) to obtain it): put `train-labels-subtask-3.txt`, `train-labels-subtask-3.template`, `dev-labels-subtask-3.txt`, `dev-labels-subtask-3.template` in `data/raw/SemEval23/`.
-- **MIPD** (CC BY-NC-ND 4.0, [github.com/ArkadiusDS/MIPD](https://github.com/ArkadiusDS/MIPD)): put `train.csv`, `validation.csv`, `test.csv` in `data/raw/MIPD/`.
-
-## Small example run (takes a few minutes)
+## Small example run
 
 Runs one real model (Bielik) locally on CPU, with one prompt and 2 items per dataset, to check that the whole pipeline works end to end. On CPU the model is loaded in float32, which needs about 50 GB of RAM.
 
