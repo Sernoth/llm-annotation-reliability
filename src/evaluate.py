@@ -127,6 +127,32 @@ def spearman(d):
     return spearmanr(d.item_consistency, d.item_f1).statistic
 
 
+def single_run_f1(o_sub, gold_map):
+    """Mean (and std) macro-F1 and micro-F1 across individual stochastic runs (run != 'greedy')."""
+    s_lines = o_sub[o_sub.run != "greedy"]
+    recs = [
+        (r.run, int(k), int(int(k) in gold_map[r.item_id]), v["d"])
+        for r in s_lines.itertuples()
+        for k, v in r.parsed.items()
+    ]
+    if not recs:
+        return {
+            "macro_f1_single_mean": np.nan,
+            "macro_f1_single_std": np.nan,
+            "micro_f1_single_mean": np.nan,
+        }
+    sdf = pd.DataFrame(recs, columns=["run", "label", "gold", "d"])
+    macros, micros = [], []
+    for _, dr in sdf.groupby("run"):
+        macros.append(M.macro_f1(dr.label, dr.gold, dr.d))
+        micros.append(M.micro_f1(dr.gold, dr.d))
+    return {
+        "macro_f1_single_mean": float(np.mean(macros)),
+        "macro_f1_single_std": float(np.std(macros, ddof=1)) if len(macros) > 1 else 0.0,
+        "micro_f1_single_mean": float(np.mean(micros)),
+    }
+
+
 def evaluate(dataset, cfg, models, labels):
     print(f"=== {dataset}", flush=True)
     res = f"{cfg['results_dir']}/{dataset}"
@@ -134,6 +160,7 @@ def evaluate(dataset, cfg, models, labels):
     split = f"{dataset} {CALIB_SPLIT[dataset]}, calibration sample"
     with open(f"{cfg['data']['splits_dir']}/{dataset}_calibration.jsonl", encoding="utf-8") as f:
         items = [json.loads(line) for line in f]
+    gold_map = {it["item_id"]: set(it["labels"]) for it in items}
     sel_path = cfg["selected_prompts_file"]
     selected = open(sel_path).read().split() if os.path.exists(sel_path) else []
     out = load_outputs(cfg, dataset, models)
@@ -161,7 +188,7 @@ def evaluate(dataset, cfg, models, labels):
                               "macro_f1_greedy": M.macro_f1(dg.label, dg.gold, dg.greedy.astype(int)),
                               "micro_f1_greedy": M.micro_f1(dg.gold, dg.greedy.astype(int)),
                               "parse_fail_rate": 1 - o.parse_ok.mean(), "n_items": d.item_id.nunique(),
-                              "n_pairs": len(d), "n_pairs_excluded": n_excl})
+                              "n_pairs": len(d), "n_pairs_excluded": n_excl} | single_run_f1(o, gold_map))
         f1_maj = M.per_label_f1(d.label, d.gold, d.majority)
         f1_greedy = M.per_label_f1(dg.label, dg.gold, dg.greedy.astype(int))
         for l in sorted(d.label.unique()):

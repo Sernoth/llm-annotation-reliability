@@ -1,0 +1,7 @@
+prompt_id,macro_f1,parse_fail_rate,selected,split
+A_v1,0.12726432375950417,0.000694444444444442,True,"semeval train + mipd validation, calibration samples; mean over models x datasets"
+A_v2,0.13243913310132296,0.01819444444444444,False,"semeval train + mipd validation, calibration samples; mean over models x datasets"
+B_v1,0.14761255053382105,0.0009722222222222262,False,"semeval train + mipd validation, calibration samples; mean over models x datasets"
+B_v2,0.1413377083934356,0.000694444444444442,True,"semeval train + mipd validation, calibration samples; mean over models x datasets"
+C_v1,0.09318649482602935,0.012500000000000011,False,"semeval train + mipd validation, calibration samples; mean over models x datasets"
+C_v2,0.10885729354616618,0.007638888888888899,True,"semeval train + mipd validation, calibration samples; mean over models x datasets"
