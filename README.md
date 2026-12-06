@@ -36,8 +36,7 @@ All runs use Hugging Face `transformers` (bf16 on GPU), which gives the decision
 │   └── splits/          *_ids.txt committed; *.jsonl git-ignored (contain text)
 ├── outputs/             (git-ignored) raw generations, run info, error-analysis exports
 ├── results/             aggregate CSVs and plots
-├── notebooks/           EDA and baseline
-└── docs/
+└── notebooks/           EDA and baseline
 ```
 ## Data
 
