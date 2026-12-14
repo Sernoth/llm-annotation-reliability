@@ -9,8 +9,18 @@ data/raw/
 # Processed splits contain text (SemEval is restricted); only *_ids.txt is committed
 data/splits/*.jsonl
 
-# Private: raw model outputs, run info, error-analysis exports
-outputs/
+# Private: raw model outputs, run info, error-analysis exports.
+# Exception: MIPD raw outputs and run info are committed as a reference for reproduction
+# (they contain model answers and metadata only, no prompt or article text).
+outputs/*
+!outputs/raw/
+outputs/raw/*/*
+!outputs/raw/*/mipd/
+!outputs/raw/*/run_info.json
+
+# Re-runs of the MIPD reproduction (see README)
+outputs_rerun/
+results_rerun/
 
 # Cluster: Slurm job logs and the Hugging Face model cache
 slurm_logs/
