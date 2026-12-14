@@ -34,7 +34,8 @@ All runs use Hugging Face `transformers` (bf16 on GPU), which gives the decision
 ├── data/
 │   ├── raw/             (git-ignored) datasets as obtained
 │   └── splits/          *_ids.txt committed; *.jsonl git-ignored (contain text)
-├── outputs/             (git-ignored) raw generations, run info, error-analysis exports
+├── outputs/             raw generations, run info, error-analysis exports (git-ignored, except the
+│                        MIPD raw outputs outputs/raw/<model>/mipd/ and outputs/raw/<model>/run_info.json)
 ├── results/             aggregate CSVs and plots
 └── notebooks/           EDA and baseline
 ```
@@ -167,7 +168,7 @@ python src/evaluate.py --config outputs_rerun/config.yaml --dataset mipd
 
 Do not run `--select-prompts` here: prompt selection averages over both datasets and needs SemEval outputs. The evaluation uses the committed selection in `prompts/selected.txt` (`A_v1`, `B_v2`, `C_v2`).
 
-**4. Compare with our results.** The reference outputs are `results/mipd/quality.csv` (macro-F1 per model × prompt) and `results/mipd/auroc.csv` (AUROC per signal; rows with `subset` = `all`), both from the MIPD validation calibration sample. Compare the same files in `results_rerun/mipd/` with them.
+**4. Compare with our results.** The reference outputs are `results/mipd/quality.csv` (macro-F1 per model × prompt) and `results/mipd/auroc.csv` (AUROC per signal; rows with `subset` = `all`), both from the MIPD validation calibration sample. Compare the same files in `results_rerun/mipd/` with them. Our raw MIPD outputs, for comparing individual generations, are in `outputs/raw/<model>/mipd/<prompt_id>.jsonl` (one line per item and run, matched by `item_id` and `run`); yours are at the same paths under `outputs_rerun/raw/`.
 
 Expected values for the selected prompts (95% article-clustered bootstrap CIs in brackets):
 
@@ -202,7 +203,7 @@ done
 python src/evaluate.py --config outputs_rerun/config.yaml --dataset mipd
 ```
 
-Compare `results_rerun/mipd/quality.csv` and `results_rerun/mipd/auroc.csv` with the table above. Expect differences within the CIs: float32 on CPU is a different numeric setting from our bf16 GPU run, so the sampled outputs will not be identical.
+Compare `results_rerun/mipd/quality.csv` and `results_rerun/mipd/auroc.csv` with the table above, and individual generations in `outputs_rerun/raw/<model>/mipd/<prompt_id>.jsonl` with ours in `outputs/raw/<model>/mipd/<prompt_id>.jsonl`. Expect differences within the CIs: float32 on CPU is a different numeric setting from our bf16 GPU run, so the sampled outputs will not be identical.
 
 ## Authors
 
